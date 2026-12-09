@@ -4,8 +4,8 @@ import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 import Home from "./pages/Home.jsx";
-import Properties from "./pages/Properties.jsx";
-import Property from "./pages/Property.jsx";
+import Treatments from "./pages/Treatments.jsx";
+import Treatment from "./pages/Treatment.jsx";
 import About from "./pages/About.jsx";
 import Reviews from "./pages/Reviews.jsx";
 import Contact from "./pages/Contact.jsx";
@@ -28,8 +28,8 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/properties" element={<Properties />} />
-          <Route path="/properties/:id" element={<Property />} />
+          <Route path="/treatments" element={<Treatments />} />
+          <Route path="/treatments/:slug" element={<Treatment />} />
           <Route path="/about" element={<About />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/contact" element={<Contact />} />

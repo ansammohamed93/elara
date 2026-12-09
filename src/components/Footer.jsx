@@ -9,8 +9,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div>
-            <p className="footer__name">{t.common.brand}</p>
-            <p className="footer__suffix">{t.common.suffix}</p>
+            <p className="footer__name">{t.common.clinicName}</p>
+            <p className="footer__suffix">{t.common.clinicSuffix}</p>
             <p className="footer__about">{t.footer.about}</p>
             <p className="footer__suffix" style={{ marginBlockStart: 14 }}>
               {t.common.city}
@@ -33,14 +33,14 @@ export default function Footer() {
             <p className="footer__title">{t.nav.contact}</p>
             <Contacts tone="light" />
             <p className="footer__suffix" style={{ marginBlockStart: 14 }}>
-              <Link to="/properties">{t.properties.all}</Link>
+              <Link to="/treatments">{t.treatments.all}</Link>
             </p>
           </div>
         </div>
 
         <div className="footer__bottom">
           <span>
-            © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
+            © {new Date().getFullYear()} {t.common.clinicName}. {t.footer.rights}
           </span>
           <span className="footer__credit">Designed and developed by Ansam Mohamed</span>
         </div>

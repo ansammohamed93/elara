@@ -1,24 +1,25 @@
 :root {
-  --pine: #1e3a34;
-  --pine-soft: #2f544b;
-  --sand: #efe9df;
-  --sand-deep: #e3dacb;
-  --ochre: #8c6a3f;
+  --plum: #4b1f33;
+  --plum-mid: #6c2b4a;
+  --plum-deep: #2a1220;
+  --blush: #f0dce1;
+  --bone: #fbf6f2;
 
-  --bg: var(--sand);
-  --paper: #f7f2e9;
-  --ink: #1c2a26;
-  --ink-soft: #56635d;
-  --ink-faint: #8a938c;
-  --line: rgba(30, 58, 52, 0.16);
-  --accent: var(--ochre);
-  --on-pine: #f7f2e9;
+  --bg: var(--bone);
+  --paper: var(--bone);
+  --ink: #2b1622;
+  --ink-soft: #6e5260;
+  --ink-faint: #9a8590;
+  --line: rgba(75, 31, 51, 0.14);
+  --accent: var(--plum-mid);
+  --on-plum: var(--bone);
 
-  --font-display: "Readex Pro", "Tajawal", system-ui, sans-serif;
-  --font-body: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Noto Naskh Arabic", Georgia, serif;
+  --font-body: "Almarai", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --gutter: clamp(20px, 5vw, 64px);
-  --radius: 3px;
+  --measure: 34rem;
+  --radius: 2px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --space-1: 4px;
   --space-2: 8px;
@@ -28,15 +29,20 @@
   --space-6: 52px;
 }
 
+:root[lang="en"] {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
 [data-theme="dark"] {
-  --bg: #14201d;
-  --paper: #1b2a26;
-  --ink: #f0ece2;
-  --ink-soft: #b9c3bc;
-  --ink-faint: #85938c;
-  --line: rgba(240, 236, 226, 0.18);
-  --accent: #c9a06a;
-  --pine: #2f544b;
-  --pine-soft: #3d6a5f;
-  --on-pine: #f0ece2;
+  --bg: #2a1220;
+  --paper: #2a1220;
+  --ink: #f7e9ee;
+  --ink-soft: #d3b3bf;
+  --ink-faint: #a8828f;
+  --line: rgba(247, 233, 238, 0.16);
+  --accent: #e9b7c6;
+  --plum: #5e2440;
+  --plum-mid: #8a3a5e;
+  --blush: #f0dce1;
+  --on-plum: #f7e9ee;
 }

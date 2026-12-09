@@ -1,9 +1,9 @@
 {
-  "name": "ufuq",
+  "name": "elara",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Ufuq real estate, Alexandria.",
+  "description": "Elara dermatology and aesthetics clinic, Alexandria.",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/copy-404.mjs",

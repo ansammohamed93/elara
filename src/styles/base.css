@@ -52,7 +52,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--pine-soft);
+  outline: 2px solid var(--plum-mid);
   outline-offset: 3px;
 }
 
@@ -69,8 +69,8 @@ button {
   inset-inline-start: 12px;
   z-index: 200;
   padding: 10px 16px;
-  color: var(--on-pine);
-  background: var(--pine);
+  color: var(--on-plum);
+  background: var(--plum);
   border-radius: var(--radius);
   transition: inset-block-start 0.2s var(--ease);
 }
@@ -112,14 +112,14 @@ button {
 }
 
 .btn--solid {
-  color: var(--on-pine);
-  background: var(--pine);
-  border-color: var(--pine);
+  color: var(--on-plum);
+  background: var(--plum);
+  border-color: var(--plum);
 }
 
 .btn--solid:hover {
-  background: var(--pine-soft);
-  border-color: var(--pine-soft);
+  background: var(--plum-mid);
+  border-color: var(--plum-mid);
 }
 
 .btn--ghost {

@@ -4,8 +4,7 @@ import "../styles/pages.css";
 export default function About() {
   const { t } = useLang();
   const a = t.about;
-  const s = t.services;
-  const pr = t.process;
+  const d = t.doctors;
 
   return (
     <div className="container page">
@@ -29,46 +28,32 @@ export default function About() {
       <section className="section">
         <div className="section__head">
           <div>
-            <p className="eyebrow">{s.eyebrow}</p>
-            <h2 style={{ marginBlockStart: 8 }}>{s.title}</h2>
+            <p className="eyebrow">{d.eyebrow}</p>
+            <h2 style={{ marginBlockStart: 8 }}>{d.title}</h2>
           </div>
-          <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{s.subtitle}</p>
+          <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "22rem" }}>{d.subtitle}</p>
         </div>
-        <ul className="features" style={{ marginBlockStart: "clamp(18px, 2.6vw, 28px)" }}>
-          {s.items.map((item) => (
-            <li key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ul>
-        {s.note ? (
-          <p style={{ marginBlockStart: 14, fontSize: "0.8rem", color: "var(--ink-faint)" }}>{s.note}</p>
-        ) : null}
-      </section>
 
-      {pr && pr.steps ? (
-        <section className="section">
-          <div className="section__head">
-            <div>
-              <p className="eyebrow">{pr.eyebrow}</p>
-              <h2 style={{ marginBlockStart: 8 }}>{pr.title}</h2>
-            </div>
-            <p style={{ fontSize: "0.84rem", color: "var(--ink-soft)", maxWidth: "24rem" }}>{pr.subtitle}</p>
-          </div>
-          <ol className="steps">
-            {pr.steps.map((step, i) => (
-              <li key={typeof step === "string" ? step : step.title}>
-                <span className="steps__num">{i + 1}</span>
+        <div className="doctors">
+          {d.items.map((doc) => (
+            <article key={doc.name} className="doctor">
+              <div className="doctor__top">
+                <span className="doctor__initials" aria-hidden="true">
+                  {doc.initials}
+                </span>
                 <div>
-                  <h3>{typeof step === "string" ? step : step.title}</h3>
-                  {typeof step === "string" ? null : <p>{step.text}</p>}
+                  <h3>{doc.name}</h3>
+                  <p className="doctor__role">{doc.role}</p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
+              </div>
+              <p className="doctor__bio">{doc.bio}</p>
+              <p className="doctor__years">
+                {d.yearsLabel}: {doc.years}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

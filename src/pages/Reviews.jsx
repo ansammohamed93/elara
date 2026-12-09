@@ -11,7 +11,7 @@ export default function Reviews() {
         <p className="eyebrow">{r.eyebrow}</p>
         <h1>{r.title}</h1>
         <p>{r.subtitle}</p>
-        {r.ratingText ? <p className="rating">{r.ratingText}</p> : null}
+        <p className="rating">{r.ratingText}</p>
       </div>
 
       <div className="reviews">
@@ -20,7 +20,7 @@ export default function Reviews() {
             <blockquote>{item.quote}</blockquote>
             <p className="review__meta">
               <span>{item.name}</span>
-              {item.tag ? <span className="review__tag">{item.tag}</span> : null}
+              <span className="review__tag">{item.tag}</span>
             </p>
           </article>
         ))}
