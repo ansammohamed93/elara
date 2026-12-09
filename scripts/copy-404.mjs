@@ -3,11 +3,11 @@
 // straight into the page.
 import { copyFileSync, mkdirSync } from "node:fs";
 
-const routes = ["treatments", "about", "reviews", "contact"];
+const routes = ["properties", "about", "reviews", "contact"];
 
-// One directory per treatment page. Add the slug here when a treatment is added
+// One directory per property page. Add the slug here when a listing is added
 // src/content/ar/index.js and src/content/en/index.js.
-const detailRoutes = ["treatments/acne", "treatments/pigment", "treatments/laser", "treatments/inject", "treatments/peel", "treatments/repair", "treatments/hair", "treatments/consult"];
+const detailRoutes = ["properties/p1", "properties/p2", "properties/p3", "properties/p4", "properties/p5", "properties/p6", "properties/p7"];
 
 for (const route of [...routes, ...detailRoutes]) {
   mkdirSync(`docs/${route}`, { recursive: true });

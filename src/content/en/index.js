@@ -1,13 +1,14 @@
 export const content = {
   "meta": {
-    "title": "Elara Skin & Aesthetics Clinic | Alexandria"
+    "title": "Ufuq Real Estate | Alexandria & the Coast"
   },
   "common": {
-    "clinicName": "Elara",
-    "clinicNameEn": "Elara",
-    "clinicSuffix": "Skin & Aesthetics",
+    "brand": "Ufuq",
+    "brandEn": "Ufuq",
+    "suffix": "Real Estate",
+    "currency": "EGP",
     "city": "Alexandria, Egypt",
-    "book": "Book a consultation",
+    "book": "Request a viewing",
     "whatsapp": "Chat on WhatsApp",
     "call": "Call us",
     "skip": "Skip to content",
@@ -18,203 +19,282 @@ export const content = {
   },
   "nav": {
     "home": "Home",
-    "treatments": "Treatments",
+    "properties": "Properties",
     "about": "About",
-    "reviews": "Reviews",
+    "reviews": "Client stories",
     "contact": "Contact"
   },
   "hero": {
-    "badge": "Dermatology and aesthetics clinic in Alexandria",
-    "title": "Calmer skin,",
-    "titleAccent": "a calmer you",
-    "text": "A proper diagnosis and a written treatment plan with its cost, before your first session. From acne and pigmentation to sensitivity and barrier repair: short visits, visible results.",
-    "primaryCta": "Book your consultation",
+    "badge": "Licensed brokerage · Alexandria",
+    "title": "A home that fits you,",
+    "titleAccent": "from the first viewing",
+    "text": "We list homes in Alexandria and on the North Coast, each one visited by our team and priced against the market. From picking the district to signing the contract, we stay with you.",
+    "primaryCta": "See available properties",
     "secondaryCta": "Chat on WhatsApp",
-    "pickLabel": "Pick your concern",
-    "panelTitle": "The plan",
-    "rowSession": "What happens in the session",
-    "rowFacts": "Time and price",
-    "rowNext": "Next step",
-    "nextLine": "A 20 minute consultation, then a written plan with the number of sessions and the cost before anything starts.",
-    "planNote": "These details are a starting estimate. The final plan is written after the examination."
+    "rulerLabel": "Set your budget",
+    "from": "From",
+    "to": "to",
+    "matches": "homes in this range",
+    "matchesOne": "one home in this range",
+    "none": "nothing in this range",
+    "closest": "Closest to your budget",
+    "seeAll": "See all homes"
   },
-  "treatments": {
-    "eyebrow": "Treatments",
-    "title": "The treatment your skin needs, not the one trending",
-    "subtitle": "Every treatment starts with an assessment: skin type, the cause, and the recovery time you actually have. Prices below are demo estimates and are confirmed at the consultation.",
-    "durationLabel": "Session length",
-    "priceLabel": "From",
-    "priceNote": "Prices are estimates and are confirmed at the consultation.",
-    "all": "All treatments",
-    "backTo": "Treatments",
-    "otherTitle": "Other treatments",
+  "properties": {
+    "eyebrow": "Selected units",
+    "title": "On the books right now",
+    "subtitle": "Seven units across six districts. Price and features are stated plainly; the rest you see on the viewing.",
+    "areaUnit": "m²",
+    "bedsUnit": "beds",
+    "bathsUnit": "baths",
+    "priceLabel": "Price",
+    "area": "Area",
+    "beds": "Bedrooms",
+    "baths": "Bathrooms",
+    "ref": "Ref",
+    "all": "All homes",
+    "backTo": "Homes",
+    "otherTitle": "More homes",
+    "note": "Price and details are printed on every home. The rest comes at the viewing.",
     "items": [
       {
-        "slug": "acne",
-        "title": "Acne and scarring",
-        "text": "One plan for active breakouts and their marks: topical treatment plus sessions matched to the acne type.",
-        "duration": "45 min",
-        "price": "EGP 900"
+        "id": "p1",
+        "title": "180 m² apartment in Smouha",
+        "district": "Smouha",
+        "districtKey": "smouha",
+        "type": "Apartment",
+        "typeKey": "apartment",
+        "price": 4200000,
+        "area": 180,
+        "beds": 3,
+        "baths": 2,
+        "ref": "UF-1042",
+        "img": "img/p1.jpg",
+        "text": "Recently finished, with an open kitchen onto the living room, fifth floor with a lift, two minutes from Victoria Square.",
+        "badge": "New"
       },
       {
-        "slug": "pigment",
-        "title": "Pigmentation and melasma",
-        "text": "We identify the pigment type first, then choose laser or peeling for your skin tone.",
-        "duration": "30 min",
-        "price": "EGP 1,400"
+        "id": "p2",
+        "title": "320 m² villa in Kafr Abdo",
+        "district": "Kafr Abdo",
+        "districtKey": "kafrAbdo",
+        "type": "Villa",
+        "typeKey": "villa",
+        "price": 8500000,
+        "area": 320,
+        "beds": 4,
+        "baths": 3,
+        "ref": "UF-0987",
+        "img": "img/p2.jpg",
+        "text": "A detached villa with a private garden and a two-car garage, three floors, on a quiet side street.",
+        "badge": "Exclusive"
       },
       {
-        "slug": "laser",
-        "title": "Laser and light",
-        "text": "Fractional laser sessions with cooling, for smoother texture, tighter pores and even tone.",
-        "duration": "30 - 45 min",
-        "price": "EGP 1,800"
+        "id": "p3",
+        "title": "110 m² chalet in Agami",
+        "district": "Agami",
+        "districtKey": "agami",
+        "type": "Chalet",
+        "typeKey": "chalet",
+        "price": 2900000,
+        "area": 110,
+        "beds": 2,
+        "baths": 2,
+        "ref": "UF-1120",
+        "img": "img/p3.jpg",
+        "text": "Right on the sea with an open terrace, inside a gated village with a pool and 24-hour security. Ready to hand over.",
+        "badge": "Seafront"
       },
       {
-        "slug": "inject",
-        "title": "Botox and filler",
-        "text": "Measured doses and a natural look, with a review two weeks later to check the result.",
-        "duration": "30 min",
-        "price": "EGP 2,500"
+        "id": "p4",
+        "title": "240 m² penthouse in Sidi Gaber",
+        "district": "Sidi Gaber",
+        "districtKey": "sidiGaber",
+        "type": "Penthouse",
+        "typeKey": "penthouse",
+        "price": 6750000,
+        "area": 240,
+        "beds": 3,
+        "baths": 3,
+        "ref": "UF-1015",
+        "img": "img/p4.jpg",
+        "text": "Top floor with a 60 m² terrace and a private roof, a side sea view and premium finishing.",
+        "badge": ""
       },
       {
-        "slug": "peel",
-        "title": "Chemical peels",
-        "text": "Peels at graduated strengths for your skin type, with recovery time known upfront.",
-        "duration": "30 min",
-        "price": "EGP 1,100"
+        "id": "p5",
+        "title": "210 m² duplex in Montazah",
+        "district": "Montazah",
+        "districtKey": "montazah",
+        "type": "Duplex",
+        "typeKey": "duplex",
+        "price": 5300000,
+        "area": 210,
+        "beds": 4,
+        "baths": 3,
+        "ref": "UF-1076",
+        "img": "img/p5.jpg",
+        "text": "A duplex with two entrances, a wide American kitchen, close to the Montazah gardens and the Raml tram.",
+        "badge": ""
       },
       {
-        "slug": "repair",
-        "title": "Sensitivity and repair",
-        "text": "Treatment for redness and itching, and a staged plan to rebuild the skin barrier.",
-        "duration": "40 min",
-        "price": "EGP 800"
+        "id": "p6",
+        "title": "140 m² apartment Downtown",
+        "district": "Downtown",
+        "districtKey": "downtown",
+        "type": "Apartment",
+        "typeKey": "apartment",
+        "price": 3100000,
+        "area": 140,
+        "beds": 2,
+        "baths": 1,
+        "ref": "UF-0951",
+        "img": "img/p6.jpg",
+        "text": "A classic building with high ceilings and tall windows, suited to living or a small office, fully restored.",
+        "badge": "Priced to move"
       },
       {
-        "slug": "hair",
-        "title": "Hair and scalp",
-        "text": "Plasma and mesotherapy for shedding and flaking, once the cause is identified.",
-        "duration": "40 min",
-        "price": "EGP 1,000"
-      },
-      {
-        "slug": "consult",
-        "title": "Dermatology consultation",
-        "text": "A full assessment and a written plan with session count and cost before anything starts.",
-        "duration": "20 min",
-        "price": "EGP 300"
+        "id": "p7",
+        "title": "400 m² villa in Agami",
+        "district": "Agami",
+        "districtKey": "agami",
+        "type": "Villa",
+        "typeKey": "villa",
+        "price": 11500000,
+        "area": 400,
+        "beds": 5,
+        "baths": 4,
+        "ref": "UF-1188",
+        "img": "img/p7.jpg",
+        "text": "A seafront villa with a private pool and garden, five en-suite bedrooms and premium finishing, 300 metres from the beach.",
+        "badge": "Luxury"
       }
     ]
   },
   "about": {
-    "eyebrow": "Our approach",
-    "title": "Your skin is not a problem to hide, it is something to diagnose",
-    "text": "Elara opened in Alexandria in 2017. Because skin is not one case, every visit starts with an assessment: skin type, medical history and the products you already use. Then we write the plan: sessions, how many, recovery time and cost. No session starts before you know what is being done and why.",
+    "eyebrow": "About Ufuq",
+    "title": "A brokerage that reads the paperwork before it talks",
+    "text": "Ufuq started in Alexandria in 2015 and has handled more than 240 units across Alexandria and the coast. Our method is simple: visit the unit, check its papers, compare its price to the market, then show it to you. Nothing goes on our list until we are sure of it.",
     "features": [
       {
-        "icon": "stethoscope",
-        "title": "Diagnosis before anything",
-        "text": "An assessment of your skin type first, and no procedure without a clear reason."
+        "icon": "check",
+        "title": "Visited before listing",
+        "text": "No unit goes live until someone on the team has walked it and photographed it."
       },
       {
-        "icon": "device",
-        "title": "Certified devices",
-        "text": "Certified laser and light devices, with cooling that protects the skin from heat."
+        "icon": "doc",
+        "title": "Paperwork checked",
+        "text": "Ownership and permits verified before any deposit changes hands."
       },
       {
-        "icon": "receipt",
-        "title": "Written plan and price",
-        "text": "A report with the session count and cost before you pay for anything."
+        "icon": "chart",
+        "title": "Priced from the market",
+        "text": "Compared with the price per metre in the same district, not with an asking price."
       },
       {
-        "icon": "whatsapp",
-        "title": "Follow-up after each visit",
-        "text": "WhatsApp follow-up after every session, and a review two weeks later."
+        "icon": "shield",
+        "title": "Follow-through after signing",
+        "text": "Handover, contract registration and a check-in for the first three months."
       }
     ]
   },
-  "doctors": {
-    "eyebrow": "The team",
-    "title": "Doctors you know by name",
-    "subtitle": "Each doctor works in one field and follows your case from the first visit to the last.",
-    "yearsLabel": "years of practice",
+  "services": {
+    "eyebrow": "Services",
+    "title": "We handle the property from valuation to the last signature",
+    "subtitle": "Four services that cover the whole journey, whether you are buying, renting or managing what you own.",
     "items": [
       {
-        "name": "Dr. Laila Shokry",
-        "role": "Dermatologist and aesthetic physician",
-        "bio": "MSc in dermatology from Alexandria University and 14 years treating acne and pigmentation.",
-        "years": "14",
-        "initials": "LS"
+        "icon": "sale",
+        "title": "Sales and purchases",
+        "text": "A price based on what the market actually pays, photography and marketing, then negotiation through to contract."
       },
       {
-        "name": "Dr. Youssef Adel",
-        "role": "Laser and aesthetics consultant",
-        "bio": "Laser fellowship in Italy and more than 6,000 laser sessions across device platforms.",
-        "years": "11",
-        "initials": "YA"
+        "icon": "key",
+        "title": "Residential and commercial letting",
+        "text": "Furnished and unfurnished units, with clear contracts, flexible terms and handover on time."
       },
       {
-        "name": "Dr. Noha Mansour",
-        "role": "Skin barrier specialist",
-        "bio": "Focused on sensitive skin and barrier repair, with eight years of practice.",
-        "years": "8",
-        "initials": "NM"
+        "icon": "building",
+        "title": "Property management",
+        "text": "We take the tenant, the rent collection and the maintenance, and send you a monthly statement."
+      },
+      {
+        "icon": "chart",
+        "title": "Investment advice",
+        "text": "Rental yield and price per metre in each district, before you put down a deposit."
+      }
+    ],
+    "note": "The first consultation is free, and viewings cost nothing."
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "title": "Three steps from the first call to the contract",
+    "subtitle": "No runaround: you tell us what you need, we shortlist and come with you.",
+    "steps": [
+      {
+        "title": "Tell us what you need",
+        "text": "A budget, a preferred district and a bedroom count. Five minutes on WhatsApp or one call."
+      },
+      {
+        "title": "We shortlist three units",
+        "text": "Not twenty listings. Three units chosen to fit what you said, with photos, prices and papers."
+      },
+      {
+        "title": "Viewing, then we close",
+        "text": "We come to the viewing with you, negotiate the price and review the contract before you sign."
       }
     ]
   },
   "reviews": {
-    "eyebrow": "Reviews",
-    "title": "People like you, who felt looked after",
-    "subtitle": "Reviews from clinic clients on Google.",
-    "ratingText": "4.9 out of 5 from 240 reviews",
+    "eyebrow": "Client stories",
+    "title": "People who bought and rented with us",
+    "subtitle": "Reviews from clients who completed a whole transaction with Ufuq.",
+    "ratingText": "4.8 out of 5 from 96 reviews",
     "items": [
       {
-        "quote": "I had tried everything for my acne with no result. It was the first time someone measured my skin type and wrote a plan with a session count and a price upfront.",
-        "name": "Mariam A.",
-        "tag": "Acne",
-        "initials": "MA"
+        "quote": "I was looking for a flat near the university and the Ufuq team shortlisted only three, all of them workable. I bought the second one a week later.",
+        "name": "Sara A.",
+        "tag": "Apartment, Smouha",
+        "initials": "SA"
       },
       {
-        "quote": "The pigmentation sessions made a real difference, and Dr. Laila told me from the start that results build gradually rather than in one visit.",
-        "name": "Sara H.",
-        "tag": "Pigmentation",
-        "initials": "SH"
+        "quote": "They sold my old flat in two months at a better price than I expected, and the photography was behind half the viewings.",
+        "name": "Mohamed F.",
+        "tag": "Sale, Kafr Abdo",
+        "initials": "MF"
       },
       {
-        "quote": "My skin is sensitive and I am wary of anything new. The barrier plan was gentle and caused no irritation at all.",
-        "name": "Norhan T.",
-        "tag": "Sensitivity",
-        "initials": "NT"
-      },
-      {
-        "quote": "The clinic is spotless, reception is kind, and the WhatsApp follow-up after each session made a difference.",
-        "name": "Heba R.",
-        "tag": "Laser and light",
-        "initials": "HR"
+        "quote": "We let the Agami chalet through them and the contract was clear from the first line. Nothing to chase afterwards.",
+        "name": "Dalia H.",
+        "tag": "Letting, Agami",
+        "initials": "DH"
       }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Come by any time",
+    "title": "Come and meet us at the office",
+    "addressTitle": "Office",
+    "phoneTitle": "Phone",
+    "emailTitle": "Email",
     "hoursTitle": "Opening hours",
     "hours": [
       {
         "days": "Saturday - Thursday",
-        "time": "11:00 AM - 9:00 PM"
+        "time": "10:00 am - 7:00 pm"
       },
       {
         "days": "Friday",
-        "time": "2:00 PM - 7:00 PM"
+        "time": "By appointment"
       }
     ],
+    "mapCta": "Open in Google Maps",
+    "mapLabel": "Map of the office location",
     "whatsappTitle": "WhatsApp",
-    "whatsappText": "The fastest way to reach reception",
-    "note": "The fastest way to reach the front desk"
+    "whatsappText": "Fastest way to reach us, usually under ten minutes."
   },
   "footer": {
-    "about": "A skin and aesthetics clinic in Alexandria. Diagnosis and treatment plans for acne, pigmentation, laser and botox.",
+    "about": "Ufuq Real Estate: sales, lettings and property management in Alexandria and on the North Coast.",
     "rights": "All rights reserved"
   },
   "site": {

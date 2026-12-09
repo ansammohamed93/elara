@@ -1,47 +1,42 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import Price from "../components/Price.jsx";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/home.css";
+
+function money(value) {
+  return value.toLocaleString("en-US");
+}
 
 export default function Home() {
   const { t } = useLang();
   const h = t.hero;
-  const items = t.treatments.items;
-  const picks = items.slice(0, 5);
-  const [slug, setSlug] = useState(picks[0].slug);
-  const picked = picks.find((p) => p.slug === slug) || picks[0];
+  const p = t.properties;
+  const items = p.items;
+
+  const prices = items.map((u) => u.price);
+  const low = Math.min(...prices);
+  const high = Math.max(...prices);
+  const [budget, setBudget] = useState(high);
+
+  const matches = useMemo(() => items.filter((u) => u.price <= budget), [items, budget]);
+  const shown = matches.length ? matches[matches.length - 1] : null;
 
   return (
-    <>
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
+    <section className="hero">
+      <div className="container">
+        <div className="hero__top">
+          <div>
             <p className="eyebrow">{h.badge}</p>
             <h1 className="hero__title">
               {h.title}
               <em>{h.titleAccent}</em>
             </h1>
+          </div>
+          <div>
             <p className="hero__text">{h.text}</p>
-
-            <p className="visually-hidden" id="pick-label">
-              {h.pickLabel}
-            </p>
-            <div className="hero__pick" role="group" aria-labelledby="pick-label">
-              {picks.map((item) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className="hero__pick-btn"
-                  aria-pressed={item.slug === slug}
-                  onClick={() => setSlug(item.slug)}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-
             <div className="hero__actions">
-              <Link className="btn btn--solid" to="/contact">
+              <Link className="btn btn--solid" to="/properties">
                 {h.primaryCta}
               </Link>
               <a className="link" href={t.site.whatsapp} target="_blank" rel="noopener noreferrer">
@@ -49,58 +44,95 @@ export default function Home() {
               </a>
             </div>
           </div>
+        </div>
 
-          <div className="plan" key={picked.slug}>
-            <p className="plan__title">{h.panelTitle}</p>
-            <h2 className="plan__name">{picked.title}</h2>
-            <ol className="plan__rows">
-              <li>
-                <span className="plan__num">1</span>
-                <div>
-                  <p className="plan__label">{h.rowSession}</p>
-                  <p className="plan__text">{picked.text}</p>
-                </div>
-              </li>
-              <li>
-                <span className="plan__num">2</span>
-                <div>
-                  <p className="plan__label">{h.rowFacts}</p>
-                  <p className="plan__text">{t.treatments.durationLabel} {picked.duration}</p>
-                  <p className="plan__text">{t.treatments.priceLabel} {picked.price}</p>
-                </div>
-              </li>
-              <li>
-                <span className="plan__num">3</span>
-                <div>
-                  <p className="plan__label">{h.rowNext}</p>
-                  <p className="plan__text">{h.nextLine}</p>
-                </div>
-              </li>
-            </ol>
-            <p className="plan__note">{h.planNote}</p>
+        <div className="ruler">
+          <div className="ruler__head">
+            <label className="ruler__label" htmlFor="budget">
+              {h.rulerLabel}
+            </label>
+            <output className="ruler__value" htmlFor="budget">
+              <Price value={budget} currency={t.common.currency} />
+            </output>
           </div>
-        </div>
-      </section>
-
-      <section className="container tindex">
-        <div className="tindex__head">
-          <h2 className="tindex__title">{t.treatments.eyebrow}</h2>
-          <Link className="link" to="/treatments">
-            {t.treatments.all}
-          </Link>
-        </div>
-        {items.map((item, i) => (
-          <Link key={item.slug} className="trow" to={"/treatments/" + item.slug}>
-            <span className="trow__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span className="trow__name">{item.title}</span>
-            <span className="trow__meta trow__meta--dur">{item.duration}</span>
-            <span className="trow__meta">{item.price}</span>
-            <span className="trow__go" aria-hidden="true">
-              ←
+          <div className="ruler__track">
+            <input
+              id="budget"
+              className="ruler__input"
+              type="range"
+              min={low}
+              max={high}
+              step={100000}
+              value={budget}
+              onChange={(e) => setBudget(Number(e.target.value))}
+            />
+          </div>
+          <div className="ruler__scale">
+            <span>
+              {h.from} {money(low)}
             </span>
-          </Link>
-        ))}
-      </section>
-    </>
+            <span>
+              {h.to} {money(high)}
+            </span>
+          </div>
+          <p className="ruler__count">
+            {matches.length === 0
+              ? h.none
+              : matches.length === 1
+                ? h.matchesOne
+                : matches.length + " " + h.matches}
+          </p>
+        </div>
+
+        {shown ? (
+          <article className="unit" key={shown.id}>
+            <div className="unit__figure">
+              <img src={import.meta.env.BASE_URL + shown.img} alt={shown.title} />
+              {shown.badge ? <span className="unit__badge">{shown.badge}</span> : null}
+            </div>
+            <div className="unit__body">
+              <p className="eyebrow">{h.closest}</p>
+              <h2 className="unit__title">{shown.title}</h2>
+              <p className="unit__where">
+                {shown.district} · {shown.type}
+              </p>
+              <p className="unit__price">
+                <Price value={shown.price} currency={t.common.currency} />
+              </p>
+              <div className="unit__specs">
+                <div className="unit__spec">
+                  <span>{p.area}</span>
+                  <b>
+                    {shown.area} {p.areaUnit}
+                  </b>
+                </div>
+                <div className="unit__spec">
+                  <span>{p.beds}</span>
+                  <b>
+                    {shown.beds} {p.bedsUnit}
+                  </b>
+                </div>
+                <div className="unit__spec">
+                  <span>{p.baths}</span>
+                  <b>
+                    {shown.baths} {p.bathsUnit}
+                  </b>
+                </div>
+              </div>
+              <div className="unit__actions">
+                <Link className="btn btn--solid" to={"/properties/" + shown.id}>
+                  {t.common.book}
+                </Link>
+                <span className="link">
+                  {p.ref} {shown.ref}
+                </span>
+              </div>
+            </div>
+          </article>
+        ) : (
+          <p className="unit__empty">{h.none}</p>
+        )}
+      </div>
+    </section>
   );
 }

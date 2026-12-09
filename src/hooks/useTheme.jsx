@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const ThemeContext = createContext(null);
-const STORE_KEY = "elara:theme";
+const STORE_KEY = "ufuq:theme";
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {

@@ -6,7 +6,7 @@ import "../styles/chrome.css";
 
 const navItems = [
   { to: "/", key: "home" },
-  { to: "/treatments", key: "treatments" },
+  { to: "/properties", key: "properties" },
   { to: "/about", key: "about" },
   { to: "/reviews", key: "reviews" },
   { to: "/contact", key: "contact" },
@@ -35,11 +35,11 @@ export default function Header() {
       <div className="container header__bar">
         <Link to="/" className="header__brand">
           <span className="header__mark" aria-hidden="true">
-            إ
+            أ
           </span>
           <span className="header__name">
-            <b>{t.common.clinicName}</b>
-            <small>{t.common.clinicSuffix}</small>
+            <b>{t.common.brand}</b>
+            <small>{t.common.suffix}</small>
           </span>
         </Link>
 

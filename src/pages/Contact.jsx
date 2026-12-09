@@ -33,7 +33,6 @@ export default function Contact() {
           <div className="contact__actions">
             <Contacts />
           </div>
-          <p style={{ marginBlockStart: 14, fontSize: "0.78rem", color: "var(--ink-faint)" }}>{c.note}</p>
         </section>
       </div>
     </div>

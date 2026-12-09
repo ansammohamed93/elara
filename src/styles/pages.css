@@ -42,21 +42,21 @@
 
 /* Treatment detail */
 
-.tdetail__grid {
+.pdetail__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   gap: clamp(24px, 4vw, 56px);
   margin-block-start: clamp(22px, 3vw, 36px);
 }
 
-.tdetail__lead {
+.pdetail__lead {
   max-width: 34rem;
   font-size: 1rem;
   line-height: 2;
   color: var(--ink-soft);
 }
 
-.tdetail__facts {
+.pdetail__facts {
   display: grid;
   gap: 18px;
   margin: 0;
@@ -66,39 +66,39 @@
   border-radius: var(--radius);
 }
 
-.tdetail__facts div {
+.pdetail__facts div {
   display: grid;
   gap: 4px;
 }
 
-.tdetail__facts dt {
+.pdetail__facts dt {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: var(--ink-faint);
 }
 
-.tdetail__facts dd {
+.pdetail__facts dd {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.2rem;
   text-align: start;
 }
 
-.tdetail__next {
+.pdetail__next {
   margin-block-start: clamp(24px, 3.4vw, 36px);
   padding-block-start: clamp(18px, 2.6vw, 26px);
   border-block-start: 1px solid var(--line);
 }
 
-.tdetail__next p {
+.pdetail__next p {
   max-width: 32rem;
   font-size: 0.94rem;
   line-height: 1.95;
   color: var(--ink-soft);
 }
 
-.tdetail__actions {
+.pdetail__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -166,27 +166,27 @@
   color: var(--ink-soft);
 }
 
-.doctors {
+.agents {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 2.6vw, 30px);
   margin-block-start: clamp(22px, 3vw, 32px);
 }
 
-.doctor {
+.agent {
   display: flex;
   flex-direction: column;
   padding-block-start: 16px;
   border-block-start: 1px solid var(--line);
 }
 
-.doctor__top {
+.agent__top {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.doctor__initials {
+.agent__initials {
   display: grid;
   place-items: center;
   width: 40px;
@@ -198,24 +198,24 @@
   border-radius: 50%;
 }
 
-.doctor h3 {
+.agent h3 {
   font-size: 1.06rem;
   line-height: 1.4;
 }
 
-.doctor__role {
+.agent__role {
   font-size: 0.76rem;
   color: var(--accent);
 }
 
-.doctor__bio {
+.agent__bio {
   margin-block-start: 12px;
   font-size: 0.84rem;
   line-height: 1.85;
   color: var(--ink-soft);
 }
 
-.doctor__years {
+.agent__years {
   margin-block-start: 12px;
   font-size: 0.74rem;
   color: var(--ink-faint);
@@ -276,8 +276,7 @@
 }
 
 .contact__block {
-  padding-block-start: 16px;
-  border-block-start: 1px solid var(--line);
+  padding-block-start: 4px;
 }
 
 .contact__block h2 {
@@ -320,11 +319,11 @@
 }
 
 @media (max-width: 860px) {
-  .tdetail__grid,
+  .pdetail__grid,
   .about__grid,
   .contact__grid,
   .reviews,
-  .doctors {
+  .agents {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -333,4 +332,78 @@
   .features {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.prow__name small {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 0.74rem;
+  color: var(--ink-faint);
+}
+
+.pdetail__figure {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sand-deep);
+}
+
+.pdetail__figure img {
+  width: 100%;
+  height: clamp(200px, 34vw, 340px);
+  object-fit: cover;
+}
+
+.pdetail__price {
+  margin-block-start: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  gap: 1px;
+  margin: clamp(18px, 2.6vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--line);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(16px, 2.2vw, 22px);
+  background: var(--bg);
+}
+
+.steps__num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.steps h3 {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.steps p {
+  margin-block-start: 4px;
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.price__cur {
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--ink-soft);
 }

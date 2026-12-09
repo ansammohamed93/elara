@@ -3,7 +3,7 @@ import { content as ar } from "../content/ar/index.js";
 import { content as en } from "../content/en/index.js";
 
 const LangContext = createContext(null);
-const STORE_KEY = "elara:lang";
+const STORE_KEY = "ufuq:lang";
 
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
