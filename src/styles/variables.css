@@ -1,73 +1,48 @@
-/* ألوان إيلارا: ورق دافي، حبر غامق، طين وردي، ومريمية هادية. */
 :root {
-  --font-display: "Fraunces", "Amiri", Georgia, serif;
-  --font-body: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --plum: #4b1f33;
+  --plum-mid: #6c2b4a;
+  --plum-deep: #2a1220;
+  --blush: #f0dce1;
+  --bone: #fbf6f2;
 
-  --bg: #fbf7f3;
-  --bg-alt: #f3ece5;
-  --surface: #fffdfb;
-  --surface-2: #f6efe8;
-  --surface-3: #efe5dc;
+  --bg: var(--bone);
+  --paper: var(--bone);
+  --ink: #2b1622;
+  --ink-soft: #6e5260;
+  --ink-faint: #9a8590;
+  --line: rgba(75, 31, 51, 0.14);
+  --accent: var(--plum-mid);
+  --on-plum: var(--bone);
 
-  --text: #2a211d;
-  --text-soft: #6d5f57;
-  --border: #e3d7cc;
+  --font-display: "Noto Naskh Arabic", Georgia, serif;
+  --font-body: "Almarai", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --primary: #8c4f47;
-  --primary-dark: #713c36;
-  --primary-soft: #f3e2dd;
-  --on-primary: #fffaf7;
-
-  --accent: #7f8f6f;
-  --accent-soft: #e8ecdf;
-  --terracotta: #b4705f;
-
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 26px;
-  --pill: 999px;
-
-  --shadow-sm: 0 1px 2px rgba(42, 33, 29, .06);
-  --shadow-md: 0 12px 30px -18px rgba(42, 33, 29, .35);
-
+  --gutter: clamp(20px, 5vw, 64px);
+  --measure: 34rem;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --space-1: 4px;
   --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 18px;
-  --space-5: 26px;
-  --space-6: 36px;
-  --space-7: 52px;
-  --space-8: 72px;
+  --space-3: 14px;
+  --space-4: 22px;
+  --space-5: 34px;
+  --space-6: 52px;
+}
 
-  --container: 1180px;
-  --gutter: clamp(18px, 4vw, 40px);
-  --header-h: 66px;
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --ring: 0 0 0 3px rgba(140, 79, 71, .25);
+:root[lang="en"] {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
 [data-theme="dark"] {
-  --bg: #17120f;
-  --bg-alt: #1e1815;
-  --surface: #211a16;
-  --surface-2: #271f1a;
-  --surface-3: #2f251f;
-
-  --text: #f4ebe3;
-  --text-soft: #b7a79c;
-  --border: #3a2e27;
-
-  --primary: #d79b8f;
-  --primary-dark: #c58a7e;
-  --primary-soft: #34241f;
-  --on-primary: #1b1310;
-
-  --accent: #a8b795;
-  --accent-soft: #26301f;
-  --terracotta: #cf8e78;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
-  --shadow-md: 0 16px 34px -20px rgba(0, 0, 0, .8);
-  --ring: 0 0 0 3px rgba(215, 155, 143, .3);
+  --bg: #2a1220;
+  --paper: #2a1220;
+  --ink: #f7e9ee;
+  --ink-soft: #d3b3bf;
+  --ink-faint: #a8828f;
+  --line: rgba(247, 233, 238, 0.16);
+  --accent: #e9b7c6;
+  --plum: #3a1a2a;
+  --plum-mid: #6c2b4a;
+  --blush: #f0dce1;
+  --on-plum: #f7e9ee;
 }

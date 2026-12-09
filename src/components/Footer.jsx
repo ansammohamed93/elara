@@ -1,61 +1,50 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
-import DemoNotice from "./DemoNotice.jsx";
-import "../styles/footer.css";
+import Contacts from "./Contacts.jsx";
 
 export default function Footer() {
-  const { t, isAr } = useLang();
-  const f = t.footer;
-  const site = t.site;
-  const year = new Date().getFullYear();
-
+  const { t } = useLang();
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer__grid">
-          <div className="footer__col footer__col--brand">
-            <span className="footer__brand">{isAr ? t.common.name : t.common.nameEn}</span>
-            <p>{f.about}</p>
+          <div>
+            <p className="footer__name">{t.common.clinicName}</p>
+            <p className="footer__suffix">{t.common.clinicSuffix}</p>
+            <p className="footer__about">{t.footer.about}</p>
+            <p className="footer__suffix" style={{ marginBlockStart: 14 }}>
+              {t.common.city}
+            </p>
           </div>
 
-          <div className="footer__col">
-            <h3>{f.linksTitle}</h3>
-            <ul>
-              <li><Link to="/services">{t.nav.services}</Link></li>
-              <li><Link to="/skin-lab">{t.nav.skinLab}</Link></li>
-              <li><Link to="/booking">{t.nav.booking}</Link></li>
-              <li><Link to="/contact">{t.nav.contact}</Link></li>
-            </ul>
-          </div>
-
-          <div className="footer__col">
-            <h3>{f.contactTitle}</h3>
-            <ul>
-              <li><span>{site.address}</span></li>
-              <li><a href={site.phoneHref} dir="ltr">{site.phone}</a></li>
-              <li><a href={"mailto:" + site.email}>{site.email}</a></li>
-            </ul>
-          </div>
-
-          <div className="footer__col">
-            <h3>{f.hoursTitle}</h3>
-            <ul>
+          <div>
+            <p className="footer__title">{t.contact.hoursTitle}</p>
+            <div className="footer__hours">
               {t.contact.hours.map((h) => (
-                <li key={h.days}>
+                <div key={h.days}>
                   <span>{h.days}</span>
-                  <strong dir="auto">{h.time}</strong>
-                </li>
+                  <span>{h.time}</span>
+                </div>
               ))}
-            </ul>
+            </div>
+          </div>
+
+          <div>
+            <p className="footer__title">{t.nav.contact}</p>
+            <Contacts tone="light" />
+            <p className="footer__suffix" style={{ marginBlockStart: 14 }}>
+              <Link to="/treatments">{t.treatments.all}</Link>
+            </p>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <span>© {year} {isAr ? t.common.name : t.common.nameEn}. {f.rights}</span>
-          <span>{f.credit.replace("{name}", site.credit)}</span>
+          <span>
+            © {new Date().getFullYear()} {t.common.clinicName}. {t.footer.rights}
+          </span>
+          <span className="footer__credit">Designed and developed by Ansam Mohamed</span>
         </div>
       </div>
-      <DemoNotice />
     </footer>
   );
 }

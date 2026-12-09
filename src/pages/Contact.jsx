@@ -1,7 +1,5 @@
 import { useLang } from "../hooks/useLang.jsx";
-import Reveal from "../components/Reveal.jsx";
-import DrawLine from "../components/DrawLine.jsx";
-import { site } from "../content/site.js";
+import Contacts from "../components/Contacts.jsx";
 import "../styles/pages.css";
 
 export default function Contact() {
@@ -9,46 +7,35 @@ export default function Contact() {
   const c = t.contact;
 
   return (
-    <section className="page">
-      <div className="container">
-        <Reveal className="page__head">
-          <span className="eyebrow">{c.eyebrow}</span>
-          <h1>{c.title}</h1>
-          <DrawLine className="section__rule" />
-        </Reveal>
-
-        <div className="contact">
-          <dl className="contact__list">
-            <div>
-              <dt>{c.addressTitle}</dt>
-              <dd>{site.address}</dd>
-            </div>
-            <div>
-              <dt>{c.phoneTitle}</dt>
-              <dd><a href={site.phoneHref} dir="ltr">{site.phone}</a></dd>
-            </div>
-            <div>
-              <dt>{c.whatsappTitle}</dt>
-              <dd><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{c.whatsappText}</a></dd>
-            </div>
-            <div>
-              <dt>{c.hoursTitle}</dt>
-              <dd>
-                <ul className="hours">
-                  {c.hours.map((h) => (
-                    <li key={h.days}><span>{h.days}</span><strong dir="auto">{h.time}</strong></li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-
-          <div className="contact__map">
-            <a className="btn btn--primary" href={site.map} target="_blank" rel="noopener noreferrer">{c.mapCta}</a>
-            <p>{c.mapLabel}</p>
-          </div>
-        </div>
+    <div className="container page">
+      <div className="pagehead">
+        <p className="eyebrow">{c.eyebrow}</p>
+        <h1>{c.title}</h1>
+        <p>{t.common.city}</p>
       </div>
-    </section>
+
+      <div className="contact__grid">
+        <section className="contact__block">
+          <h2>{c.hoursTitle}</h2>
+          <dl className="hours">
+            {c.hours.map((h) => (
+              <div key={h.days}>
+                <dt>{h.days}</dt>
+                <dd>{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="contact__block">
+          <h2>{c.whatsappTitle}</h2>
+          <p>{c.whatsappText}</p>
+          <div className="contact__actions">
+            <Contacts />
+          </div>
+          <p style={{ marginBlockStart: 14, fontSize: "0.78rem", color: "var(--ink-faint)" }}>{c.note}</p>
+        </section>
+      </div>
+    </div>
   );
 }

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Elara skin and aesthetics clinic, Alexandria. Demo site.",
+  "description": "Elara dermatology and aesthetics clinic, Alexandria.",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/copy-404.mjs",
