@@ -37,15 +37,16 @@
 }
 
 .hero__pick {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-block-start: clamp(20px, 3vw, 30px);
 }
 
 .hero__pick-btn {
-  padding: 8px 14px;
-  font-size: 0.82rem;
+  padding: 9px 6px;
+  font-size: clamp(0.74rem, 2.9vw, 0.82rem);
+  line-height: 1.5;
   color: var(--ink-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius);
