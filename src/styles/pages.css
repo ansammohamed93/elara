@@ -1,0 +1,115 @@
+/* صفحات العلاجات، تحليل البشرة، الحجز، والتواصل. */
+.page { padding-block: clamp(26px, 4vw, 52px) var(--space-7); }
+.page__head { max-width: 760px; }
+.page__head h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.6vw, 2.7rem); margin: var(--space-2) 0 var(--space-3); }
+.page__head h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: var(--space-2) 0 var(--space-3); }
+.page__head p { margin: 0; color: var(--text-soft); line-height: 1.95; }
+.page__hint { display: inline-block; margin-block-start: var(--space-3); font-size: .8rem; color: var(--text-soft); }
+.page__body { margin-block-start: var(--space-6); max-width: 720px; }
+.page__body h2 { font-size: 1.15rem; margin: 0 0 var(--space-2); }
+.page__body p { margin: 0; color: var(--text-soft); line-height: 1.95; }
+.page__foot { margin-block-start: var(--space-7); padding-block-start: var(--space-5); border-block-start: 1px solid var(--border); }
+.page__foot h2 { font-size: 1.05rem; margin: 0 0 var(--space-3); }
+.back { display: inline-flex; align-items: center; gap: 8px; margin-block-end: var(--space-4); font-size: .84rem; font-weight: 700; color: var(--text-soft); }
+.back:hover { color: var(--primary); }
+[dir="rtl"] .back span { transform: scaleX(-1); }
+
+/* قائمة العلاجات */
+.svc-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+.svc-row { display: grid; gap: 6px; padding-block: var(--space-4); border-block-end: 1px solid var(--border); transition: background-color .2s var(--ease); }
+.svc-row:hover { background: var(--surface-2); }
+.svc-row h2 { margin: 0; font-size: 1.1rem; }
+.svc-row p { margin: 0; font-size: .88rem; color: var(--text-soft); line-height: 1.85; max-width: 62ch; }
+.svc-row__meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; font-size: .8rem; color: var(--text-soft); }
+.svc-row__meta strong { color: var(--primary); }
+.svc-row__more { margin-inline-start: auto; color: var(--primary); font-weight: 700; }
+[dir="rtl"] .svc-row__more { transform: scaleX(-1); }
+
+/* تفاصيل علاج */
+.facts { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-block: var(--space-5); padding: var(--space-4); background: var(--bg-alt); border-radius: var(--radius-md); }
+.facts dl { display: flex; gap: var(--space-6); margin: 0; }
+.facts dt { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-soft); margin-block-end: 4px; }
+.facts dd { margin: 0; font-weight: 600; }
+.facts__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.linklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.linklist a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-block-end: 1px solid var(--border); font-size: .9rem; }
+.linklist strong { color: var(--primary); }
+
+/* تحليل البشرة */
+.lab { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: var(--space-6); align-items: start; margin-block-start: var(--space-5); }
+.lab--compact { margin-block-start: var(--space-4); }
+.lab__controls { display: grid; gap: var(--space-4); }
+.meter { padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.meter__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-block-end: 6px; }
+.meter__label { font-weight: 700; font-size: .92rem; }
+.meter__value { font-family: var(--font-display); font-size: 1.1rem; color: var(--primary); }
+.meter__range { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; background: transparent; cursor: grab; }
+.meter__range:active { cursor: grabbing; }
+.meter__range::-webkit-slider-runnable-track { height: 6px; border-radius: var(--pill); background: linear-gradient(to right, var(--primary) var(--fill), var(--surface-3) var(--fill)); }
+
+.meter__range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); box-shadow: var(--shadow-sm); }
+.meter__range::-moz-range-track { height: 6px; border-radius: var(--pill); background: var(--surface-3); }
+.meter__range::-moz-range-progress { height: 6px; border-radius: var(--pill); background: var(--primary); }
+.meter__range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); }
+.meter__range:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--pill); }
+/* المحور رقمي: من الشمال (أقل) لليمين (أكتر) في اللغتين، عشان المؤشر والمسمّيات يتفقوا */
+.meter__range { direction: ltr; }
+.meter__ends { direction: ltr; }
+.meter__ends { display: flex; justify-content: space-between; font-size: .74rem; color: var(--text-soft); margin-block-start: 2px; }
+.lab__presets-title { display: block; font-size: .76rem; font-weight: 700; color: var(--text-soft); margin-block-end: 8px; }
+.lab__preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab__preset { padding: 7px 14px; font-size: .82rem; font-weight: 700; background: var(--surface); border: 1px solid var(--border); border-radius: var(--pill); color: var(--text); }
+.lab__preset.is-on { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+.lab__result { padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.lab__type-label { display: block; font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-soft); }
+.lab__type strong { display: block; font-family: var(--font-display); font-size: 1.6rem; margin-block: 4px var(--space-3); }
+.lab__metrics { display: grid; gap: 6px; margin-block-end: var(--space-4); }
+.lab__bar { display: block; height: 6px; border-radius: var(--pill); background: var(--surface-3); overflow: hidden; }
+.lab__bar i { display: block; height: 100%; background: var(--primary); transition: width .25s var(--ease); }
+.lab__plan-title { display: block; font-size: .8rem; font-weight: 700; color: var(--text-soft); margin-block-end: var(--space-2); }
+.lab__plan ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.lab__plan li { padding-block-end: var(--space-3); border-block-end: 1px solid var(--border); }
+.lab__plan li:last-child { border: 0; padding-block-end: 0; }
+.lab__plan strong { font-size: .98rem; }
+.lab__plan-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 4px; font-size: .76rem; color: var(--text-soft); }
+.lab__plan p { margin: 0; font-size: .84rem; color: var(--text-soft); line-height: 1.8; }
+.lab__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: var(--space-4); }
+.lab__note { margin: var(--space-3) 0 0; font-size: .78rem; color: var(--text-soft); line-height: 1.7; }
+
+/* الحجز */
+.booking { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--space-6); margin-block-start: var(--space-5); align-items: start; }
+.booking__form { padding: var(--space-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.field { display: grid; gap: 6px; margin-block-end: var(--space-3); }
+.field label { font-size: .82rem; font-weight: 700; }
+.field input, .field select, .field textarea { width: 100%; padding: 11px 13px; font: inherit; font-size: .9rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: var(--ring); border-color: var(--primary); }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--terracotta); }
+.field__error { font-size: .76rem; color: var(--terracotta); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.booking__aside { padding: var(--space-5); background: var(--bg-alt); border-radius: var(--radius-lg); }
+.booking__aside h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.25rem; }
+.booking__aside p { margin: 0 0 var(--space-3); font-size: .88rem; color: var(--text-soft); line-height: 1.85; }
+.booking__steps { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.booking__steps li { display: flex; gap: 10px; align-items: flex-start; }
+.booking__steps span { font-family: var(--font-display); color: var(--primary); font-size: .95rem; }
+.booking__steps p { margin: 0; font-size: .84rem; }
+.booking__done h2 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: 1.3rem; }
+.booking__done pre { margin: var(--space-3) 0; padding: var(--space-3); background: var(--bg); border: 1px dashed var(--border); border-radius: var(--radius-sm); font: inherit; font-size: .82rem; white-space: pre-wrap; color: var(--text-soft); }
+.booking__done-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* التواصل */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--space-6); margin-block-start: var(--space-5); }
+.contact__list { display: grid; gap: var(--space-4); margin: 0; }
+.contact__list dt { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-soft); margin-block-end: 4px; }
+.contact__list dd { margin: 0; font-size: .95rem; }
+.contact__list a { color: var(--primary); }
+.hours { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 320px; }
+.hours li { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; padding-block: 4px; border-block-end: 1px solid var(--border); }
+.contact__map { padding: var(--space-5); background: var(--bg-alt); border-radius: var(--radius-lg); align-self: start; }
+.contact__map p { margin: var(--space-3) 0 0; font-size: .8rem; color: var(--text-soft); }
+
+@media (max-width: 900px) {
+  .lab, .booking, .contact { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+}

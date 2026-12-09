@@ -1,0 +1,73 @@
+/* ألوان إيلارا: ورق دافي، حبر غامق، طين وردي، ومريمية هادية. */
+:root {
+  --font-display: "Fraunces", "Amiri", Georgia, serif;
+  --font-body: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg: #fbf7f3;
+  --bg-alt: #f3ece5;
+  --surface: #fffdfb;
+  --surface-2: #f6efe8;
+  --surface-3: #efe5dc;
+
+  --text: #2a211d;
+  --text-soft: #6d5f57;
+  --border: #e3d7cc;
+
+  --primary: #8c4f47;
+  --primary-dark: #713c36;
+  --primary-soft: #f3e2dd;
+  --on-primary: #fffaf7;
+
+  --accent: #7f8f6f;
+  --accent-soft: #e8ecdf;
+  --terracotta: #b4705f;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(42, 33, 29, .06);
+  --shadow-md: 0 12px 30px -18px rgba(42, 33, 29, .35);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 26px;
+  --space-6: 36px;
+  --space-7: 52px;
+  --space-8: 72px;
+
+  --container: 1180px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 66px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ring: 0 0 0 3px rgba(140, 79, 71, .25);
+}
+
+[data-theme="dark"] {
+  --bg: #17120f;
+  --bg-alt: #1e1815;
+  --surface: #211a16;
+  --surface-2: #271f1a;
+  --surface-3: #2f251f;
+
+  --text: #f4ebe3;
+  --text-soft: #b7a79c;
+  --border: #3a2e27;
+
+  --primary: #d79b8f;
+  --primary-dark: #c58a7e;
+  --primary-soft: #34241f;
+  --on-primary: #1b1310;
+
+  --accent: #a8b795;
+  --accent-soft: #26301f;
+  --terracotta: #cf8e78;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-md: 0 16px 34px -20px rgba(0, 0, 0, .8);
+  --ring: 0 0 0 3px rgba(215, 155, 143, .3);
+}
