@@ -119,8 +119,8 @@ export const content = {
       },
       {
         "icon": "device",
-        "title": "Certified devices",
-        "text": "Certified laser and light devices, with cooling that protects the skin from heat."
+        "title": "The devices",
+        "text": "Laser and light devices, with cooling that protects the skin from heat."
       },
       {
         "icon": "receipt",
