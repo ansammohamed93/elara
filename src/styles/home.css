@@ -4,16 +4,17 @@
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(26px, 4.6vw, 68px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 3.4vw, 44px);
+  justify-items: center;
 }
 
 .hero__copy {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  max-width: 30rem;
+  align-items: center;
+  text-align: center;
+  max-width: 46rem;
 }
 
 .hero__title {
@@ -29,7 +30,7 @@
 }
 
 .hero__text {
-  max-width: 26rem;
+  max-width: 34rem;
   margin-block-start: clamp(14px, 2vw, 22px);
   font-size: 0.98rem;
   line-height: 1.95;
@@ -40,6 +41,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+  width: min(100%, 34rem);
   margin-block-start: clamp(20px, 3vw, 30px);
 }
 
@@ -68,6 +70,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: clamp(14px, 2.4vw, 24px);
   margin-block-start: clamp(22px, 3.2vw, 36px);
 }
@@ -76,9 +79,10 @@
 
 .plan {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: clamp(22px, 3.2vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  padding: clamp(20px, 2.8vw, 32px) clamp(22px, 3.4vw, 40px);
   color: var(--on-plum);
   background: var(--plum);
   border-radius: var(--radius);
@@ -122,9 +126,11 @@
 
 .plan__rows {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(18px, 3vw, 40px);
+  row-gap: clamp(14px, 2vw, 20px);
   padding-block-end: clamp(14px, 2.2vw, 22px);
-  gap: clamp(16px, 2.2vw, 24px);
-  margin: clamp(20px, 3vw, 30px) 0 0;
+  margin: clamp(16px, 2.4vw, 24px) 0 0;
   padding: 0;
   list-style: none;
   counter-reset: plan;
@@ -245,7 +251,6 @@
 
 @media (max-width: 900px) {
   .hero__grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: clamp(22px, 4vw, 34px);
   }
 
@@ -255,6 +260,10 @@
 
   .plan {
     padding: 22px 20px 24px;
+  }
+
+  .plan__rows {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
