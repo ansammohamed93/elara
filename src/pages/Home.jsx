@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
+import Hero from "../components/Hero.jsx";
 import "../styles/home.css";
 
 export default function Home() {
@@ -13,44 +14,10 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__copy">
-            <p className="eyebrow">{h.badge}</p>
-            <h1 className="hero__title">
-              {h.title}
-              <em>{h.titleAccent}</em>
-            </h1>
-            <p className="hero__text">{h.text}</p>
+      <Hero picks={picks} slug={slug} setSlug={setSlug} />
 
-            <p className="visually-hidden" id="pick-label">
-              {h.pickLabel}
-            </p>
-            <div className="hero__pick" role="group" aria-labelledby="pick-label">
-              {picks.map((item) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className="hero__pick-btn"
-                  aria-pressed={item.slug === slug}
-                  onClick={() => setSlug(item.slug)}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-
-            <div className="hero__actions">
-              <Link className="btn btn--solid" to="/contact">
-                {h.primaryCta}
-              </Link>
-              <a className="link" href={t.site.whatsapp} target="_blank" rel="noopener noreferrer">
-                {h.secondaryCta}
-              </a>
-            </div>
-          </div>
-
-          <div className="plan" key={picked.slug}>
+      <section className="container lh-plan">
+        <div className="plan" key={picked.slug}>
             <p className="plan__title">{h.panelTitle}</p>
             <h2 className="plan__name">{picked.title}</h2>
             <ol className="plan__rows">
@@ -79,7 +46,6 @@ export default function Home() {
             </ol>
             <p className="plan__note">{h.planNote}</p>
           </div>
-        </div>
       </section>
 
       <section className="container tindex">
