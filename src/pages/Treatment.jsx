@@ -1,97 +1,110 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
-import Contacts from "../components/Contacts.jsx";
+import { useCatalogue, money } from "../hooks/useTreatments.js";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import Photo from "../components/Photo.jsx";
+import { site } from "../content/site.js";
 import "../styles/pages.css";
 
 export default function Treatment() {
   const { slug } = useParams();
-  const { t, setPageTitle } = useLang();
-  const tr = t.treatments;
-  const item = tr.items.find((x) => x.slug === slug);
-  const title = item ? item.title : tr.eyebrow;
-
-  useEffect(() => {
-    setPageTitle(item ? item.title + " | " + t.common.clinicName : null);
-    return () => setPageTitle(null);
-  }, [item, setPageTitle, t.common.clinicName]);
+  const { t } = useLang();
+  const items = useCatalogue(t);
+  const item = items.find((i) => i.slug === slug);
+  const p = t.pages.treatment;
+  usePageTitle(item ? item.name : p.title);
 
   if (!item) {
     return (
-      <div className="container page">
-        <div className="pagehead">
-          <h1>{tr.eyebrow}</h1>
+      <div className="page">
+        <div className="container">
+          <header className="pagehead">
+            <h1 className="h2">{p.title}</h1>
+            <Link className="back" to="/treatments">{t.common.back}</Link>
+          </header>
         </div>
-        <p style={{ marginBlockStart: 18 }}>
-          <Link className="back" to="/treatments">
-            {tr.backTo}
-          </Link>
-        </p>
       </div>
     );
   }
 
-  const others = tr.items.filter((x) => x.slug !== item.slug).slice(0, 4);
+  const others = items.filter((i) => i.slug !== item.slug).slice(0, 3);
 
   return (
-    <div className="container page">
-      <Link className="back" to="/treatments">
-        {tr.backTo}
-      </Link>
-
-      <div className="pagehead" style={{ borderBlockEnd: 0, paddingBlockEnd: 0 }}>
-        <h1>{title}</h1>
+    <div className="page tdetail">
+      <div className="tdetail__hero">
+        <Photo name={item.img} eager />
       </div>
 
-      <div className="tdetail__grid">
-        <div>
-          <p className="tdetail__lead">{item.text}</p>
-          <div className="tdetail__next">
-            <p className="eyebrow">{t.hero.rowNext}</p>
-            <p style={{ marginBlockStart: 10 }}>{t.hero.nextLine}</p>
-            <div className="tdetail__actions">
-              <Link className="btn btn--solid" to="/contact">
-                {t.common.book}
-              </Link>
-              <Contacts />
-            </div>
+      <div className="container tdetail__grid">
+        <div className="tdetail__lead">
+          <p className="eyebrow">{item.type}</p>
+          <h1 className="h2">{item.name}</h1>
+          <p className="lead">{item.text}</p>
+          <div className="tdetail__actions">
+            <a className="btn btn--solid" href={site.whatsapp} target="_blank" rel="noreferrer">{p.cta}</a>
+            <Link className="link" to="/treatments">{t.treatments.all}</Link>
           </div>
         </div>
 
         <dl className="tdetail__facts">
           <div>
-            <dt>{tr.durationLabel}</dt>
-            <dd>{item.duration}</dd>
+            <dt>{p.price}</dt>
+            <dd>{money(item.price, t.common.currency)}</dd>
           </div>
           <div>
-            <dt>{tr.priceLabel}</dt>
-            <dd>{item.price}</dd>
+            <dt>{p.minutes}</dt>
+            <dd>{item.minutes} {t.common.minutes}</dd>
           </div>
           <div>
-            <dt>{t.hero.rowNext}</dt>
-            <dd>{t.common.book}</dd>
+            <dt>{p.sessions}</dt>
+            <dd>{item.sessions}</dd>
           </div>
         </dl>
       </div>
 
-      <section className="section">
-        <div className="section__head">
-          <h2>{tr.otherTitle}</h2>
-          <Link className="link" to="/treatments">
-            {tr.all}
-          </Link>
+      <section className="section section--tight">
+        <div className="container">
+          <h2 className="h2">{t.session.title}</h2>
+          <ol className="steps">
+            {t.session.steps.map((step, i) => (
+              <li className="step" key={step.title}>
+                <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
+                <p className="step__title">{step.title}</p>
+                <p className="step__text">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        {others.map((other, i) => (
-          <Link key={other.slug} className="trow" to={"/treatments/" + other.slug}>
-            <span className="trow__idx">{String(i + 1).padStart(2, "0")}</span>
-            <span className="trow__name">{other.title}</span>
-            <span className="trow__meta trow__meta--dur">{other.duration}</span>
-            <span className="trow__meta">{other.price}</span>
-            <span className="trow__go" aria-hidden="true">
-              ←
-            </span>
-          </Link>
-        ))}
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <h2 className="h2">{t.aftercare.title}</h2>
+          <ol className="steps steps--after">
+            {t.aftercare.items.map((a, i) => (
+              <li className="step" key={a.title}>
+                <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
+                <p className="step__title">{a.title}</p>
+                <p className="step__text">{a.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="container">
+          <h2 className="h2">{p.others}</h2>
+          <div className="others">
+            {others.map((o) => (
+              <Link className="other" key={o.slug} to={`/treatments/${o.slug}`}>
+                <Photo name={o.img} />
+                <span className="other__name">{o.name}</span>
+                <span className="other__meta">{money(o.price, t.common.currency)}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   );

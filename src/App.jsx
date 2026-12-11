@@ -8,6 +8,7 @@ import Treatments from "./pages/Treatments.jsx";
 import Treatment from "./pages/Treatment.jsx";
 import About from "./pages/About.jsx";
 import Reviews from "./pages/Reviews.jsx";
+import SkinLab from "./pages/SkinLab.jsx";
 import Contact from "./pages/Contact.jsx";
 import { useLang } from "./hooks/useLang.jsx";
 
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/treatments" element={<Treatments />} />
           <Route path="/treatments/:slug" element={<Treatment />} />
+          <Route path="/skinlab" element={<SkinLab />} />
           <Route path="/about" element={<About />} />
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/contact" element={<Contact />} />

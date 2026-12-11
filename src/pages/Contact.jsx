@@ -1,41 +1,45 @@
 import { useLang } from "../hooks/useLang.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
 import Contacts from "../components/Contacts.jsx";
+import { site } from "../content/site.js";
 import "../styles/pages.css";
 
 export default function Contact() {
   const { t } = useLang();
-  const c = t.contact;
+  const c = t.pages.contact;
+  usePageTitle(c.title);
 
   return (
-    <div className="container page">
-      <div className="pagehead">
-        <p className="eyebrow">{c.eyebrow}</p>
-        <h1>{c.title}</h1>
-        <p>{t.common.city}</p>
-      </div>
+    <div className="page">
+      <header className="pagehead container">
+        <p className="eyebrow">{t.booking.eyebrow}</p>
+        <h1 className="h2">{c.title}</h1>
+        <p className="lead">{c.lead}</p>
+      </header>
 
-      <div className="contact__grid">
-        <section className="contact__block">
-          <h2>{c.hoursTitle}</h2>
-          <dl className="hours">
-            {c.hours.map((h) => (
-              <div key={h.days}>
-                <dt>{h.days}</dt>
-                <dd>{h.time}</dd>
-              </div>
+      <section className="section section--tight">
+        <div className="container contact__grid">
+          <div className="contact__block">
+            <p className="hours__title">{t.contact.hoursTitle}</p>
+            {t.contact.hours.map((h) => (
+              <p className="hours__row" key={h.days}>
+                <span>{h.days}</span>
+                <span>{h.time}</span>
+              </p>
             ))}
-          </dl>
-        </section>
-
-        <section className="contact__block">
-          <h2>{c.whatsappTitle}</h2>
-          <p>{c.whatsappText}</p>
-          <div className="contact__actions">
-            <Contacts />
           </div>
-          <p style={{ marginBlockStart: 14, fontSize: "0.78rem", color: "var(--ink-faint)" }}>{c.note}</p>
-        </section>
-      </div>
+          <div className="contact__block">
+            <p className="hours__title">{t.common.whatsapp}</p>
+            <div className="contact__actions">
+              <Contacts />
+            </div>
+            <p className="doctor__text">{site.address}</p>
+            <a className="link" href={`https://maps.google.com/?q=${encodeURIComponent(site.mapQuery)}`} target="_blank" rel="noreferrer">
+              {c.map}
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

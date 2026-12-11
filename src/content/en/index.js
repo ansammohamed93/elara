@@ -1,226 +1,123 @@
 export const content = {
-  "meta": {
-    "title": "Elara Skin & Aesthetics Clinic | Alexandria"
+  meta: { title: "Elara | Skin clinic in Alexandria" },
+  common: {
+    brand: "Elara",
+    suffix: "Skin clinic",
+    city: "Alexandria, Egypt",
+    currency: "EGP",
+    skip: "Skip to content",
+    menu: "Menu",
+    langLabel: "العربية",
+    themeToDark: "Dark mode",
+    themeToLight: "Light mode",
+    book: "Book",
+    whatsapp: "Message on WhatsApp",
+    call: "Call",
+    all: "All",
+    back: "Back",
+    more: "View",
+    minutes: "min",
+    sessions: "sessions",
   },
-  "common": {
-    "clinicName": "Elara",
-    "clinicNameEn": "Elara",
-    "clinicSuffix": "Skin & Aesthetics",
-    "city": "Alexandria, Egypt",
-    "book": "Book a consultation",
-    "whatsapp": "Chat on WhatsApp",
-    "call": "Call us",
-    "skip": "Skip to content",
-    "langLabel": "العربية",
-    "themeToDark": "Dark mode",
-    "themeToLight": "Light mode",
-    "menu": "Menu"
+  nav: { home: "Home", treatments: "Treatments", skinlab: "SkinLab", about: "About", contact: "Contact" },
+  hero: {
+    kicker: "Alexandria, Egypt",
+    title: "Elara",
+    line: "Clear skin, a plan you can read, and no talk.",
+    cta: "See treatments",
+    cta2: "Book a consult",
+    shots: ["Skin", "Session", "Face"],
+    scroll: "Scroll",
   },
-  "nav": {
-    "home": "Home",
-    "treatments": "Treatments",
-    "about": "About",
-    "reviews": "Reviews",
-    "contact": "Contact"
+  treatments: {
+    eyebrow: "Treatments",
+    title: "Six treatments, each with its own page",
+    all: "All treatments",
+    from: "from",
+    items: {
+      laser: { name: "Laser hair removal", text: "A cooled handpiece that is safe on deeper skin too.", type: "Laser" },
+      hydrafacial: { name: "Hydrafacial", text: "Cleanse and hydrate in one session, without pain.", type: "Cleanse" },
+      microneedling: { name: "Microneedling", text: "Fine needles wake collagen, and acne marks fade.", type: "Renewal" },
+      peel: { name: "Chemical peel", text: "One layer lifts in a week and the skin comes back lighter.", type: "Peel" },
+      cleanse: { name: "Deep cleanse", text: "For blackheads and pores, once a month.", type: "Cleanse" },
+      consult: { name: "Skin consult", text: "Twenty minutes, and you leave with a written plan.", type: "Consult" },
+    },
   },
-  "hero": {
-    "badge": "Dermatology and aesthetics clinic in Alexandria",
-    "title": "Calmer skin,",
-    "titleAccent": "a calmer you",
-    "text": "A proper diagnosis and a written treatment plan with its cost, before your first session. From acne and pigmentation to sensitivity and barrier repair: short visits, visible results.",
-    "primaryCta": "Book your consultation",
-    "secondaryCta": "Chat on WhatsApp",
-    "pickLabel": "Pick your concern",
-    "panelTitle": "The plan",
-    "rowSession": "What happens in the session",
-    "rowFacts": "Time and price",
-    "rowNext": "Next step",
-    "nextLine": "A 20 minute consultation, then a written plan with the number of sessions and the cost before anything starts.",
-    "planNote": "These details are a starting estimate. The final plan is written after the examination."
+  skinlab: {
+    eyebrow: "SkinLab",
+    title: "Move the three dials and see what fits your skin",
+    dryness: "Dryness",
+    sensitivity: "Sensitivity",
+    concern: "Concern",
+    concerns: { acne: "Acne and marks", pigment: "Pigmentation", aging: "Lines", hair: "Hair" },
+    dry: "Dry",
+    oily: "Oily",
+    calm: "Calm",
+    sensitive: "Sensitive",
+    pick: "Closest fit",
+    why: "Based on what you set, this is the nearest treatment.",
+    cta: "View treatment",
   },
-  "treatments": {
-    "eyebrow": "Treatments",
-    "title": "The treatment your skin needs, not the one trending",
-    "subtitle": "Every treatment starts with an assessment: skin type, the cause, and the recovery time you actually have. Prices below are demo estimates and are confirmed at the consultation.",
-    "durationLabel": "Session length",
-    "priceLabel": "From",
-    "priceNote": "Prices are estimates and are confirmed at the consultation.",
-    "all": "All treatments",
-    "backTo": "Treatments",
-    "otherTitle": "Other treatments",
-    "items": [
-      {
-        "slug": "acne",
-        "title": "Acne and scarring",
-        "text": "One plan for active breakouts and their marks: topical treatment plus sessions matched to the acne type.",
-        "duration": "45 min",
-        "price": "EGP 900"
-      },
-      {
-        "slug": "pigment",
-        "title": "Pigmentation and melasma",
-        "text": "We identify the pigment type first, then choose laser or peeling for your skin tone.",
-        "duration": "30 min",
-        "price": "EGP 1,400"
-      },
-      {
-        "slug": "laser",
-        "title": "Laser and light",
-        "text": "Fractional laser sessions with cooling, for smoother texture, tighter pores and even tone.",
-        "duration": "30 - 45 min",
-        "price": "EGP 1,800"
-      },
-      {
-        "slug": "inject",
-        "title": "Botox and filler",
-        "text": "Measured doses and a natural look, with a review two weeks later to check the result.",
-        "duration": "30 min",
-        "price": "EGP 2,500"
-      },
-      {
-        "slug": "peel",
-        "title": "Chemical peels",
-        "text": "Peels at graduated strengths for your skin type, with recovery time known upfront.",
-        "duration": "30 min",
-        "price": "EGP 1,100"
-      },
-      {
-        "slug": "repair",
-        "title": "Sensitivity and repair",
-        "text": "Treatment for redness and itching, and a staged plan to rebuild the skin barrier.",
-        "duration": "40 min",
-        "price": "EGP 800"
-      },
-      {
-        "slug": "hair",
-        "title": "Hair and scalp",
-        "text": "Plasma and mesotherapy for shedding and flaking, once the cause is identified.",
-        "duration": "40 min",
-        "price": "EGP 1,000"
-      },
-      {
-        "slug": "consult",
-        "title": "Dermatology consultation",
-        "text": "A full assessment and a written plan with session count and cost before anything starts.",
-        "duration": "20 min",
-        "price": "EGP 300"
-      }
-    ]
-  },
-  "about": {
-    "eyebrow": "Our approach",
-    "title": "Your skin is not a problem to hide, it is something to diagnose",
-    "text": "Elara opened in Alexandria in 2017. Because skin is not one case, every visit starts with an assessment: skin type, medical history and the products you already use. Then we write the plan: sessions, how many, recovery time and cost. No session starts before you know what is being done and why.",
-    "features": [
-      {
-        "icon": "stethoscope",
-        "title": "Diagnosis before anything",
-        "text": "An assessment of your skin type first, and no procedure without a clear reason."
-      },
-      {
-        "icon": "device",
-        "title": "The devices",
-        "text": "Laser and light devices, with cooling that protects the skin from heat."
-      },
-      {
-        "icon": "receipt",
-        "title": "Written plan and price",
-        "text": "A report with the session count and cost before you pay for anything."
-      },
-      {
-        "icon": "whatsapp",
-        "title": "Follow-up after each visit",
-        "text": "WhatsApp follow-up after every session, and a review two weeks later."
-      }
-    ]
-  },
-  "doctors": {
-    "eyebrow": "The team",
-    "title": "Doctors you know by name",
-    "subtitle": "Each doctor works in one field and follows your case from the first visit to the last.",
-    "yearsLabel": "years of practice",
-    "items": [
-      {
-        "name": "Dr. Laila Shokry",
-        "role": "Dermatologist and aesthetic physician",
-        "bio": "MSc in dermatology from Alexandria University and 14 years treating acne and pigmentation.",
-        "years": "14",
-        "initials": "LS"
-      },
-      {
-        "name": "Dr. Youssef Adel",
-        "role": "Laser and aesthetics consultant",
-        "bio": "Laser fellowship in Italy and more than 6,000 laser sessions across device platforms.",
-        "years": "11",
-        "initials": "YA"
-      },
-      {
-        "name": "Dr. Noha Mansour",
-        "role": "Skin barrier specialist",
-        "bio": "Focused on sensitive skin and barrier repair, with eight years of practice.",
-        "years": "8",
-        "initials": "NM"
-      }
-    ]
-  },
-  "reviews": {
-    "eyebrow": "Reviews",
-    "title": "People like you, who felt looked after",
-    "subtitle": "Reviews from clinic clients on Google.",
-    "ratingText": "4.9 out of 5 from 240 reviews",
-    "items": [
-      {
-        "quote": "I had tried everything for my acne with no result. It was the first time someone measured my skin type and wrote a plan with a session count and a price upfront.",
-        "name": "Mariam A.",
-        "tag": "Acne",
-        "initials": "MA"
-      },
-      {
-        "quote": "The pigmentation sessions made a real difference, and Dr. Laila told me from the start that results build gradually rather than in one visit.",
-        "name": "Sara H.",
-        "tag": "Pigmentation",
-        "initials": "SH"
-      },
-      {
-        "quote": "My skin is sensitive and I am wary of anything new. The barrier plan was gentle and caused no irritation at all.",
-        "name": "Norhan T.",
-        "tag": "Sensitivity",
-        "initials": "NT"
-      },
-      {
-        "quote": "The clinic is spotless, reception is kind, and the WhatsApp follow-up after each session made a difference.",
-        "name": "Heba R.",
-        "tag": "Laser and light",
-        "initials": "HR"
-      }
-    ]
-  },
-  "contact": {
-    "eyebrow": "Contact",
-    "title": "Come by any time",
-    "hoursTitle": "Opening hours",
-    "hours": [
-      {
-        "days": "Saturday - Thursday",
-        "time": "11:00 AM - 9:00 PM"
-      },
-      {
-        "days": "Friday",
-        "time": "2:00 PM - 7:00 PM"
-      }
+  concerns: {
+    eyebrow: "We work on",
+    title: "Four things we see every day",
+    items: [
+      { key: "acne", name: "Acne and marks", img: "c-acne.jpg" },
+      { key: "pigment", name: "Pigmentation", img: "c-pigment.jpg" },
+      { key: "aging", name: "Lines and laxity", img: "c-aging.jpg" },
+      { key: "hair", name: "Hair", img: "c-hair.jpg" },
     ],
-    "whatsappTitle": "WhatsApp",
-    "whatsappText": "The fastest way to reach reception",
-    "note": "The fastest way to reach the front desk"
   },
-  "footer": {
-    "about": "A skin and aesthetics clinic in Alexandria. Diagnosis and treatment plans for acne, pigmentation, laser and botox.",
-    "rights": "All rights reserved"
+  session: {
+    eyebrow: "The session",
+    title: "Three steps, every time",
+    steps: [
+      { title: "We talk", text: "We look at your skin and write the plan before any device." },
+      { title: "The session", text: "Thirty to fifty minutes, depending on the treatment." },
+      { title: "Follow-up", text: "A before and after, and a number to call if anything happens." },
+    ],
   },
-  "site": {
-    "phone": "+20 115 398 2442",
-    "phoneHref": "tel:+201153982442",
-    "whatsapp": "https://wa.me/201153982442",
-    "email": "ansammohamed93@gmail.com"
-  }
+  space: { eyebrow: "The place", title: "Two rooms, and quiet", items: ["s-room.jpg", "s-bright.jpg", "s-corridor.jpg"] },
+  statement: { text: "Skin does not change in a day.", sub: "So we tell you the number of sessions up front, and write it down." },
+  doctor: { eyebrow: "The doctor", name: "Dr. Mariam", role: "Dermatology", text: "She works in skin and aesthetics, and explains every step before she does it." },
+  aftercare: {
+    eyebrow: "After",
+    title: "Three things only",
+    items: [
+      { title: "Sun", text: "SPF 50 for a week, and stay in at midday." },
+      { title: "Water", text: "A light moisturiser twice a day, no scrub." },
+      { title: "Time", text: "Redness settles in two days, results show in three weeks." },
+    ],
+  },
+  voices: {
+    eyebrow: "Reviews",
+    title: "People we treated",
+    items: [
+      { quote: "She explained every step before starting, and the redness went in two days like she said.", name: "Nour", role: "Laser", img: "r1.jpg" },
+      { quote: "First clinic that told me to wait two months instead of booking me again straight away.", name: "Salma", role: "Microneedling", img: "r2.jpg" },
+      { quote: "Quiet place, and the consult was a full twenty minutes, not five.", name: "Ahmed", role: "Deep cleanse", img: "r3.jpg" },
+    ],
+  },
+  booking: {
+    eyebrow: "Booking",
+    title: "Come in",
+    text: "The consult is twenty minutes, and you leave with a written plan.",
+    cta: "Book on WhatsApp",
+  },
+  contact: {
+    hoursTitle: "Hours",
+    hours: [
+      { days: "Sat to Thu", time: "11 am - 8 pm" },
+      { days: "Friday", time: "2 pm - 8 pm" },
+    ],
+  },
+  pages: {
+    treatments: { title: "Treatments", lead: "Six treatments. Each one has its own page." },
+    treatment: { facts: "Facts", steps: "The session", after: "After", others: "Other treatments", cta: "Book", minutes: "Time", sessions: "Sessions", price: "Price" },
+    skinlab: { title: "SkinLab", lead: "Three dials, one suggestion." },
+    about: { title: "About", lead: "A small skin clinic in Alexandria.", p1: "We opened in 2018 with one room and three devices. Today there are two rooms, and we work by appointment so nobody waits.", p2: "Every treatment is quoted in sessions it needs, not in promises.", principles: ["A written plan before any device", "The price is known before you book", "We tell you when to stop"] },
+    contact: { title: "Contact", lead: "Call, message on WhatsApp, or drop by.", map: "Open the map" },
+  },
+  footer: { about: "Skin and aesthetics clinic in Alexandria.", rights: "All rights reserved." },
+  demo: "Demo project — names and prices are for show.",
 };

@@ -1,30 +1,35 @@
 import { useLang } from "../hooks/useLang.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import Photo from "../components/Photo.jsx";
 import "../styles/pages.css";
 
 export default function Reviews() {
   const { t } = useLang();
-  const r = t.reviews;
+  usePageTitle(t.voices.title);
 
   return (
-    <div className="container page">
-      <div className="pagehead">
-        <p className="eyebrow">{r.eyebrow}</p>
-        <h1>{r.title}</h1>
-        <p>{r.subtitle}</p>
-        <p className="rating">{r.ratingText}</p>
-      </div>
+    <div className="page">
+      <header className="pagehead container">
+        <p className="eyebrow">{t.voices.eyebrow}</p>
+        <h1 className="h2">{t.voices.title}</h1>
+      </header>
 
-      <div className="reviews">
-        {r.items.map((item) => (
-          <article key={item.name} className="review">
-            <blockquote>{item.quote}</blockquote>
-            <p className="review__meta">
-              <span>{item.name}</span>
-              <span className="review__tag">{item.tag}</span>
-            </p>
-          </article>
-        ))}
-      </div>
+      <section className="section section--tight">
+        <div className="container voices__grid">
+          {t.voices.items.map((v) => (
+            <article className="voice" key={v.name}>
+              <p className="voice__quote">{v.quote}</p>
+              <div className="voice__who">
+                <Photo name={v.img} />
+                <div>
+                  <p className="voice__name">{v.name}</p>
+                  <p className="voice__role">{v.role}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

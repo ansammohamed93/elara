@@ -1,0 +1,131 @@
+/* elara's hero: a tall photograph panel on one side, the words on the other,
+   and a strip of treatment names running along the bottom. Not a full bleed. */
+.eh { background: var(--bg); color: var(--ink); }
+.eh .stage__pin { display: block; }
+
+.eh__grid {
+  height: 100%;
+  width: min(100% - var(--gutter) * 2, var(--container));
+  margin-inline: auto;
+  padding-block: calc(var(--header-h) + 3vh) 12vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+
+.eh__panel {
+  position: relative;
+  height: min(70vh, 620px);
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--bg-2);
+  transform: translate3d(0, calc(var(--p, 0) * -22px), 0);
+}
+.eh__frame { position: absolute; inset: 0; margin: 0; }
+.eh__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 46%;
+  will-change: transform;
+}
+.eh__frame figcaption {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-start: 16px;
+  padding: 5px 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(20, 8, 26, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 2px;
+}
+
+.eh__frame--0 { opacity: calc(1 - clamp(0, calc((var(--p, 0) - 0.3) * 6), 1)); }
+.eh__frame--1 { opacity: calc(clamp(0, calc((var(--p, 0) - 0.3) * 6), 1) - clamp(0, calc((var(--p, 0) - 0.64) * 6), 1)); }
+.eh__frame--2 { opacity: clamp(0, calc((var(--p, 0) - 0.64) * 6), 1); }
+.eh__frame--0 img { transform: scale(calc(1.16 - var(--p, 0) * 0.16)); }
+.eh__frame--1 img { transform: scale(calc(1.12 - clamp(0, calc((var(--p, 0) - 0.3) * 2.6), 1) * 0.12)); }
+.eh__frame--2 img { transform: scale(calc(1.1 - clamp(0, calc((var(--p, 0) - 0.64) * 2.6), 1) * 0.1)); }
+
+.eh__copy { display: grid; justify-items: start; gap: clamp(18px, 2.6vh, 32px); }
+.eh__title { padding-block-end: 0.08em; }
+.eh__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 7.4vw, 6.2rem);
+  line-height: 1.16;
+  color: var(--ink);
+}
+.eh__line {
+  max-width: 26ch;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.8;
+  color: var(--muted);
+}
+.eh__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 6px; }
+
+.eh__cue { margin-block-start: clamp(14px, 3vh, 34px); }
+.eh__cue i {
+  display: block;
+  width: 2px;
+  height: 46px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: ehCue 1.9s infinite var(--ease);
+}
+@keyframes ehCue {
+  0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.2; }
+  60% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+.eh__ticker {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  overflow: hidden;
+  border-block-start: 1px solid var(--line);
+  background: var(--bg);
+}
+.eh__ticker-run {
+  display: flex;
+  gap: 34px;
+  padding-block: 14px;
+  width: max-content;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transform: translate3d(calc(var(--p, 0) * -18%), 0, 0);
+}
+.eh__ticker-run span::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-inline-start: 34px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  vertical-align: middle;
+}
+
+@media (max-width: 900px) {
+  .eh__grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    gap: 20px;
+    padding-block: calc(var(--header-h) + 2vh) 76px;
+    padding-inline: 6px;
+  }
+  .eh__panel { height: min(46vh, 420px); order: -1; }
+  .eh__title { font-size: clamp(2.8rem, 13vw, 4rem); }
+  .eh__cue { display: none; }
+  .eh__ticker-run { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eh__cue i { animation: none; }
+}

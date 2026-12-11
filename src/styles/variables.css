@@ -1,48 +1,48 @@
+/* Porcelain, plum and violet. One cool world; the photography carries the warmth. */
 :root {
-  --plum: #4b1f33;
-  --plum-mid: #6c2b4a;
-  --plum-deep: #2a1220;
-  --blush: #f0dce1;
-  --bone: #fbf6f2;
+  color-scheme: light;
 
-  --bg: var(--bone);
-  --paper: var(--bone);
-  --ink: #2b1622;
-  --ink-soft: #6e5260;
-  --ink-faint: #9a8590;
-  --line: rgba(75, 31, 51, 0.14);
-  --accent: var(--plum-mid);
-  --on-plum: var(--bone);
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Tajawal", "IBM Plex Sans Arabic", system-ui, sans-serif;
 
-  --font-display: "Noto Naskh Arabic", Georgia, serif;
-  --font-body: "Almarai", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f7f4f8;
+  --bg-2: #efe9f3;
+  --surface: #ffffff;
+  --ink: #1a1020;
+  --muted: #6a5a74;
+  --line: rgba(26, 16, 32, 0.13);
+  --accent: #5f2a70;
+  --accent-deep: #46204f;
+  --accent-2: #b58ac9;
+  --on-accent: #fbf7fc;
+  --tint: rgba(95, 42, 112, 0.14);
+  --shadow: 0 34px 70px -52px rgba(26, 16, 32, 0.6);
 
-  --gutter: clamp(20px, 5vw, 64px);
-  --measure: 34rem;
-  --radius: 2px;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 14px;
-  --space-4: 22px;
-  --space-5: 34px;
-  --space-6: 52px;
-}
-
-:root[lang="en"] {
-  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --gutter: clamp(18px, 4vw, 56px);
+  --container: 1240px;
+  --header-h: 74px;
+  --border: rgba(26, 16, 32, 0.13);
+  --space-4: 16px;
+  --space-5: 22px;
+  --radius: 4px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #2a1220;
-  --paper: #2a1220;
-  --ink: #f7e9ee;
-  --ink-soft: #d3b3bf;
-  --ink-faint: #a8828f;
-  --line: rgba(247, 233, 238, 0.16);
-  --accent: #e9b7c6;
-  --plum: #5e2440;
-  --plum-mid: #8a3a5e;
-  --blush: #f0dce1;
-  --on-plum: #f7e9ee;
+  color-scheme: dark;
+
+  --bg: #140d18;
+  --bg-2: #1c1322;
+  --surface: #231829;
+  --ink: #f3eaf5;
+  --muted: #b6a2bd;
+  --line: rgba(243, 234, 245, 0.16);
+  --border: rgba(243, 234, 245, 0.16);
+  --accent: #c88fdc;
+  --accent-deep: #a86cc0;
+  --accent-2: #8f6fb4;
+  --on-accent: #1a1020;
+  --tint: rgba(24, 12, 30, 0.4);
+  --shadow: 0 34px 70px -52px rgba(0, 0, 0, 0.9);
 }

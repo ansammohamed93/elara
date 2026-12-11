@@ -1,62 +1,60 @@
 import { Link } from "react-router-dom";
-import { useRef } from "react";
+import ScrollStage from "../motion/ScrollStage.jsx";
 import { useLang } from "../hooks/useLang.jsx";
-import { useTheme } from "../hooks/useTheme.jsx";
-import HeroStage from "./HeroStage.jsx";
-import "../styles/lh-hero.css";
+import { useCatalogue } from "../hooks/useTreatments.js";
+import { site } from "../content/site.js";
+import "../styles/hero.css";
 
-// The home hero: skin is drawn in light on the stage as the page scrolls. The copy
-// column keeps elara's own words, its treatment picker and its two actions.
-export default function Hero({ picks, slug, setSlug }) {
-  const { t, lang } = useLang();
-  const { isDark } = useTheme();
+const SHOTS = ["hero-1.jpg", "hero-2.jpg", "hero-3.jpg"];
+
+export default function Hero() {
+  const { t } = useLang();
   const h = t.hero;
-  const sectionRef = useRef(null);
+  const items = useCatalogue(t);
+  const ticker = [...items, ...items];
 
   return (
-    <section className="lh-hero" ref={sectionRef}>
-      <div className="lh-hero__sticky">
-        <HeroStage sectionRef={sectionRef} dark={isDark} mirror={lang === "ar"} />
+    <ScrollStage className="eh" height={320} label={h.title}>
+      <div className="eh__grid">
+        <div className="eh__panel">
+          {SHOTS.map((src, i) => (
+            <figure className={`eh__frame eh__frame--${i}`} key={src}>
+              <img
+                src={`${import.meta.env.BASE_URL}img/${src}`}
+                alt=""
+                fetchPriority={i === 0 ? "high" : "low"}
+                decoding="async"
+              />
+              <figcaption>{h.shots[i]}</figcaption>
+            </figure>
+          ))}
+        </div>
 
-        <div className="lh-hero__copy">
-          <div className="container lh-hero__copy-in">
-            <p className="eyebrow">{h.badge}</p>
-
-            <h1 className="lh-hero__title">
-              {h.title}
-              <em className="lh-hero__accent">{h.titleAccent}</em>
-            </h1>
-
-            <p className="lh-hero__text">{h.text}</p>
-
-            <p className="visually-hidden" id="pick-label">
-              {h.pickLabel}
-            </p>
-            <div className="lh-hero__pick" role="group" aria-labelledby="pick-label">
-              {picks.map((item) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className="lh-hero__pick-btn"
-                  aria-pressed={item.slug === slug}
-                  onClick={() => setSlug(item.slug)}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-
-            <div className="lh-hero__actions">
-              <Link className="btn btn--solid" to="/contact">
-                {h.primaryCta}
-              </Link>
-              <a className="link" href={t.site.whatsapp} target="_blank" rel="noopener noreferrer">
-                {h.secondaryCta}
-              </a>
-            </div>
+        <div className="eh__copy">
+          <p className="eyebrow">{h.kicker}</p>
+          <h1 className="eh__title">{h.title}</h1>
+          <p className="eh__line">{h.line}</p>
+          <div className="eh__actions">
+            <Link className="btn btn--solid" to="/treatments">
+              {h.cta}
+            </Link>
+            <a className="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noreferrer">
+              {h.cta2}
+            </a>
+          </div>
+          <div className="eh__cue" aria-hidden="true">
+            <i />
           </div>
         </div>
       </div>
-    </section>
+
+      <div className="eh__ticker" aria-hidden="true">
+        <div className="eh__ticker-run">
+          {ticker.map((item, i) => (
+            <span key={item.slug + i}>{item.name}</span>
+          ))}
+        </div>
+      </div>
+    </ScrollStage>
   );
 }

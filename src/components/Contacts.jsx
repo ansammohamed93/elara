@@ -1,8 +1,8 @@
 import { useLang } from "../hooks/useLang.jsx";
+import { site } from "../content/site.js";
 
 export default function Contacts({ tone }) {
   const { t } = useLang();
-  const site = t.site;
   return (
     <div className={tone === "light" ? "contacts contacts--onplum" : "contacts"}>
       <a

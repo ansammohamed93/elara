@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
 import Contacts from "./Contacts.jsx";
 
@@ -9,8 +10,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div>
-            <p className="footer__name">{t.common.clinicName}</p>
-            <p className="footer__suffix">{t.common.clinicSuffix}</p>
+            <p className="footer__name">{t.common.brand}</p>
+            <p className="footer__suffix">{t.common.suffix}</p>
             <p className="footer__about">{t.footer.about}</p>
             <p className="footer__suffix" style={{ marginBlockStart: 14 }}>
               {t.common.city}
@@ -40,9 +41,8 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>
-            © {new Date().getFullYear()} {t.common.clinicName}. {t.footer.rights}
+            © {new Date().getFullYear()} {t.common.brand}. {t.footer.rights}
           </span>
-          <span className="footer__credit">تصميم وتطوير: Ansam Mohamed</span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLang } from "../hooks/useLang.jsx";
+import { site } from "../content/site.js";
 import "../styles/chrome.css";
 
 export default function WhatsAppFloat() {
@@ -22,7 +23,7 @@ export default function WhatsAppFloat() {
   return (
     <a
       className="wa-float"
-      href={t.site.whatsapp}
+      href={site.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.common.whatsapp}

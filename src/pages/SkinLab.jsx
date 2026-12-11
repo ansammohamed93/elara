@@ -1,25 +1,25 @@
 import { useLang } from "../hooks/useLang.jsx";
-import Reveal from "../components/Reveal.jsx";
-import DrawLine from "../components/DrawLine.jsx";
-import SkinProfile from "../components/SkinProfile.jsx";
+import { usePageTitle } from "../hooks/usePageTitle.js";
+import SkinLabPanel from "../components/SkinLab.jsx";
 import "../styles/pages.css";
 
 export default function SkinLab() {
   const { t } = useLang();
-  const lab = t.skinLab;
-
+  usePageTitle(t.pages.skinlab.title);
   return (
-    <section className="page">
+    <div className="page">
       <div className="container">
-        <Reveal className="page__head">
-          <span className="eyebrow">{lab.eyebrow}</span>
-          <h1>{lab.title}</h1>
-          <p>{lab.subtitle}</p>
-          <DrawLine className="section__rule" />
-          <span className="page__hint">{lab.hint}</span>
-        </Reveal>
-        <SkinProfile />
+        <header className="pagehead">
+          <p className="eyebrow">{t.skinlab.eyebrow}</p>
+          <h1 className="h2">{t.pages.skinlab.title}</h1>
+          <p className="lead">{t.pages.skinlab.lead}</p>
+        </header>
       </div>
-    </section>
+      <section className="section section--tight">
+        <div className="container">
+          <SkinLabPanel />
+        </div>
+      </section>
+    </div>
   );
 }

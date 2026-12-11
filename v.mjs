@@ -1,0 +1,15 @@
+import puppeteer from "puppeteer-core";
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const p=await b.newPage(); await p.setViewport({width:390,height:844});
+await p.goto("http://localhost:4190/elara/",{waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,600));
+console.log(await p.evaluate(()=>{const t=document.querySelector(".eh__title");const r=t.getBoundingClientRect();const g=document.querySelector(".eh__grid").getBoundingClientRect();return JSON.stringify({title:{l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width)},grid:{l:Math.round(g.left),r:Math.round(g.right)},vw:innerWidth});}));
+await p.screenshot({path:"/downloads/caps/ez-hero390.png"});
+await p.goto("http://localhost:4190/elara/treatments/laser",{waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,500));
+await p.screenshot({path:"/downloads/caps/ez-laser390.png"});
+await p.goto("http://localhost:4190/elara/contact",{waitUntil:"networkidle2"});
+await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:"/downloads/caps/ez-foot390.png"});
+await b.close();

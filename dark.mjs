@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const b=await puppeteer.launch({executablePath:"/usr/bin/google-chrome",headless:"new",args:["--no-sandbox"]});
+const p=await b.newPage(); await p.setViewport({width:1440,height:900});
+await p.evaluateOnNewDocument(()=>localStorage.setItem("elara:theme","dark"));
+await p.goto("http://localhost:4190/elara/",{waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,700));
+await p.screenshot({path:"/downloads/caps/ed-hero.png"});
+await p.goto("http://localhost:4190/elara/skinlab",{waitUntil:"networkidle2"});
+await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:"/downloads/caps/ed-lab.png"});
+console.log(await p.evaluate(()=>getComputedStyle(document.body).backgroundColor));
+await b.close();

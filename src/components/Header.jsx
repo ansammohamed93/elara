@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
+import { useScrolled } from "../hooks/useScrolled.js";
 import "../styles/chrome.css";
 
 const navItems = [
@@ -17,6 +18,7 @@ export default function Header() {
   const { isDark, toggle: toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const scrolled = useScrolled(20);
 
   useEffect(() => {
     setOpen(false);
@@ -31,7 +33,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="header">
+    <header className={"header" + (scrolled ? " header--solid" : "")}>
       <div className="container header__bar">
         <Link to="/" className="header__brand">
           <span className="header__mark" aria-hidden="true">
@@ -41,8 +43,8 @@ export default function Header() {
             </svg>
           </span>
           <span className="header__name">
-            <b>{t.common.clinicName}</b>
-            <small>{t.common.clinicSuffix}</small>
+            <b>{t.common.brand}</b>
+            <small>{t.common.suffix}</small>
           </span>
         </Link>
 
@@ -86,7 +88,9 @@ export default function Header() {
             aria-label={t.common.menu}
             onClick={() => setOpen((v) => !v)}
           >
-            <span />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 8h16M4 12h16M4 16h16" />
+            </svg>
           </button>
         </div>
       </div>

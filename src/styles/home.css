@@ -281,3 +281,146 @@
     font-size: 0.78rem;
   }
 }
+
+/* SkinLab: three dials and one answer. */
+.lab-sec { background: var(--bg-2); }
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+.lab__dials { display: grid; gap: clamp(16px, 2.4vw, 26px); }
+.lab__dial {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: 14px;
+}
+.lab__name { font-size: 0.92rem; color: var(--ink); }
+.lab__val { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--muted); text-align: end; }
+.lab__dial input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  outline: none;
+}
+.lab__dial input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-2);
+  cursor: pointer;
+}
+.lab__dial input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--bg-2);
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+.lab__dial--pick { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.lab__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab__chip {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.lab__chip:hover { color: var(--ink); border-color: var(--muted); }
+.lab__chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.lab__out {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.lab__label { font-size: 0.72rem; color: var(--muted); }
+.lab__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; }
+.lab__why { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+.lab__facts { font-size: 0.82rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lab__out .btn { margin-block-start: 6px; }
+
+/* Concerns: four photographs, one word each. */
+.concerns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
+.concern { display: grid; gap: 12px; }
+.concern .ph { aspect-ratio: 3 / 4; }
+.concern__name { font-size: 0.95rem; }
+
+/* Steps: numbers, then the sentence. */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 36px); }
+.step { display: grid; gap: 8px; padding-block-start: 18px; border-block-start: 1px solid var(--line); }
+.step__num { font-family: var(--font-display); font-size: 0.9rem; color: var(--accent-2); letter-spacing: 0.08em; }
+.step__title { font-size: 1.05rem; font-weight: 600; }
+.step__text { font-size: 0.94rem; line-height: 1.85; color: var(--muted); }
+
+/* Space: three frames, uneven. */
+.space__grid { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr; gap: clamp(10px, 1.6vw, 20px); align-items: end; }
+.space__item .ph { aspect-ratio: 4 / 5; }
+.space__item--1 .ph { aspect-ratio: 3 / 4; }
+.space__item--2 .ph { aspect-ratio: 2 / 3; }
+
+/* Statement: the one dark band on the page. */
+.statement { background: var(--ink); color: var(--bg); padding-block: clamp(64px, 10vw, 132px); }
+.statement__text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5vw, 3.6rem);
+  line-height: 1.3;
+  max-width: 20ch;
+}
+.statement__sub { margin-block-start: clamp(18px, 3vw, 28px); font-size: clamp(0.95rem, 1.3vw, 1.1rem); line-height: 1.9; opacity: 0.72; max-width: 42ch; }
+
+/* Doctor: photograph, name, one line. */
+.doctor-sec .doctor { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+.doctor__photo .ph { aspect-ratio: 4 / 5; }
+.doctor__body { display: grid; gap: 10px; justify-items: start; }
+.doctor__role { font-size: 0.92rem; color: var(--accent); }
+.doctor__text { font-size: 0.98rem; line-height: 1.9; color: var(--muted); max-width: 40ch; }
+
+/* Voices. */
+.voices { background: var(--bg-2); }
+.voices__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
+.voice { display: grid; gap: 18px; padding: clamp(18px, 2.4vw, 26px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.voice__quote { font-size: 0.98rem; line-height: 1.85; }
+.voice__who { display: flex; align-items: center; gap: 12px; }
+.voice__who .ph { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: none; }
+.voice__name { font-size: 0.9rem; font-weight: 600; }
+.voice__role { font-size: 0.76rem; color: var(--muted); }
+
+/* Booking. */
+.booking__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.booking__text { margin-block-start: 12px; font-size: 0.98rem; line-height: 1.9; color: var(--muted); max-width: 40ch; }
+.booking__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: clamp(18px, 2.6vw, 28px); }
+.hours { padding: clamp(18px, 2.6vw, 26px); border: 1px solid var(--line); border-radius: var(--radius); }
+.hours__title { font-size: 0.74rem; color: var(--muted); margin-block-end: 12px; }
+.hours__row { display: flex; justify-content: space-between; gap: 16px; font-size: 0.92rem; padding-block: 7px; border-block-start: 1px solid var(--line); }
+.hours__row:first-of-type { border-block-start: 0; }
+
+@media (max-width: 900px) {
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .lab__dial { grid-template-columns: 6.5rem minmax(0, 1fr) 2.4rem; gap: 10px; }
+  .lab__dial--pick { grid-template-columns: minmax(0, 1fr); }
+  .concerns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .space__grid { grid-template-columns: minmax(0, 1fr); }
+  .space__item .ph, .space__item--1 .ph, .space__item--2 .ph { aspect-ratio: 4 / 3; }
+  .doctor-sec .doctor { grid-template-columns: minmax(0, 1fr); }
+  .voices__grid { grid-template-columns: minmax(0, 1fr); }
+  .booking__inner { grid-template-columns: minmax(0, 1fr); }
+}

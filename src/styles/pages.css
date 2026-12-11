@@ -1,5 +1,6 @@
 .page {
-  padding-block: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 36px);
+  /* the header is fixed, so the page starts below it */
+  padding-block: calc(var(--header-h) + clamp(24px, 4vw, 48px)) clamp(20px, 3vw, 36px);
 }
 
 .pagehead {
@@ -333,4 +334,32 @@
   .features {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* A treatment page: one photograph, the facts, then the session. */
+.tdetail__hero { height: min(52vh, 460px); overflow: hidden; }
+.tdetail__hero .ph { height: 100%; }
+.tdetail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(22px, 4vw, 56px);
+  align-items: start;
+  padding-block: clamp(30px, 4vw, 56px);
+}
+.tdetail__lead { display: grid; gap: 12px; justify-items: start; }
+.tdetail__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-block-start: 8px; }
+.tdetail__facts { display: grid; gap: 14px; margin: 0; }
+.tdetail__facts > div { display: flex; justify-content: space-between; gap: 16px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.tdetail__facts dt { font-size: 0.76rem; color: var(--muted); }
+.tdetail__facts dd { margin: 0; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+
+.others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.other { display: grid; gap: 8px; }
+.other .ph { aspect-ratio: 4 / 3; }
+.other__name { font-size: 0.95rem; }
+.other__meta { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .tdetail__grid { grid-template-columns: minmax(0, 1fr); }
+  .others { grid-template-columns: minmax(0, 1fr); }
 }
